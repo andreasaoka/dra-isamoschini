@@ -14,7 +14,7 @@
   <link rel="icon" href="img/icone.png" type="image/png">
   <link rel="apple-touch-icon" href="img/icone.png">
   <link rel="preload" href="fontes/playfair.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="links.css?v=1">
+  <link rel="stylesheet" href="links.css?v=2">
 </head>
 <body>
   <!-- O "m" da logo, desenhado em vetor. Usado na abertura e no topo. -->
@@ -22,8 +22,15 @@
     <symbol id="m" viewBox="376 222 374 304"><path pathLength="1" d="M408 461C392 452 383 425 391 393C402 352 431 323 467 303C500 285 523 268 523 248C523 234 508 233 497 238C480 246 471 272 466 306L435 514C452 468 478 420 505 380C523 353 545 340 557 343C569 346 561 377 555 405C549 434 541 462 542 474C543 485 552 482 559 471C575 448 590 424 607 406C622 390 640 385 648 395C656 405 647 428 644 452C640 487 655 511 683 511C707 511 726 498 737 479"/></symbol>
   </svg>
 
-  <!-- Abertura: a logo se escreve sobre o verde e a capa sobe. Só CSS. -->
-  <div class="abertura" aria-hidden="true"><svg class="marca"><use href="#m"/></svg></div>
+  <!-- Fundo: luz de janela e sombra de ramos de oliveira balançando na parede. -->
+  <div class="parede" aria-hidden="true"><i class="janela"></i><i class="ramo r1"></i><i class="ramo r2"></i><i class="ramo r3"></i></div>
+
+  <!-- Abertura: a logo se escreve na capa e a revista é folheada até esta página. Um toque pula. -->
+  <div class="abertura" aria-hidden="true" onclick="document.getAnimations().forEach(a=>{if(a.effect.getComputedTiming().iterations!==Infinity)a.finish()})">
+    <div class="folha f3"><svg class="marca"><use href="#m"/></svg></div>
+    <div class="folha f2"><img src="img/retrato.jpg" alt=""></div>
+    <div class="folha f1"><svg class="marca"><use href="#m"/></svg><p>Dra. <span>Isabelly Moschini</span></p></div>
+  </div>
 
   <main class="pagina">
     <header class="capa">
