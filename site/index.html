@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="../img/icone.png">
   <link rel="preload" href="../fontes/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../img/isabelly-2.webp" as="image">
-  <link rel="stylesheet" href="site.css?v=8">
+  <link rel="stylesheet" href="site.css?v=9">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <!-- A classe "rascunho" mostra as etiquetas do que falta enviar. Tirar a classe esconde todas. -->
@@ -26,7 +26,12 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="m" viewBox="376 222 374 304"><path pathLength="1" d="M408 461C392 452 383 425 391 393C402 352 431 323 467 303C500 285 523 268 523 248C523 234 508 233 497 238C480 246 471 272 466 306L435 514C452 468 478 420 505 380C523 353 545 340 557 343C569 346 561 377 555 405C549 434 541 462 542 474C543 485 552 482 559 471C575 448 590 424 607 406C622 390 640 385 648 395C656 405 647 428 644 452C640 487 655 511 683 511C707 511 726 498 737 479"/></symbol>
   </svg>
-  <div class="amanhecer" aria-hidden="true"><i></i></div>
+  <!-- ABERTURA: a tela verde se parte na curva dourada, como uma cortina. Toca ao abrir e ao recarregar; um toque pula. -->
+  <div class="amanhecer" aria-hidden="true">
+    <div class="pano cima tras"><svg class="orla" width="400" height="56" viewBox="0 0 400 56" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M0 34C60 6 130 2 200 24C270 46 330 54 400 20V0H0Z"/></svg></div><div class="pano baixo tras"><svg class="orla" width="400" height="56" viewBox="0 0 400 56" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M0 34C60 6 130 2 200 24C270 46 330 54 400 20V56H0Z"/></svg></div>
+    <div class="pano cima"><svg class="orla" width="400" height="56" viewBox="0 0 400 56" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M0 34C60 6 130 2 200 24C270 46 330 54 400 20V0H0Z"/></svg><svg class="risco" width="400" height="56" viewBox="0 0 400 56" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M0 34C60 6 130 2 200 24C270 46 330 54 400 20"/></svg></div><div class="pano baixo"><svg class="orla" width="400" height="56" viewBox="0 0 400 56" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M0 34C60 6 130 2 200 24C270 46 330 54 400 20V56H0Z"/></svg><svg class="risco" width="400" height="56" viewBox="0 0 400 56" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M0 34C60 6 130 2 200 24C270 46 330 54 400 20"/></svg></div>
+    <span class="facho"></span>
+  </div>
 
   <div class="barra" aria-hidden="true"><i></i></div>
 
@@ -55,8 +60,10 @@
         <div class="quadro" data-m="retrato"><span class="aro luz" aria-hidden="true"></span><div class="retrato"><img src="img/retrato.webp?v=3" width="1179" height="1497" loading="lazy" alt="Dra. Isabelly Moschini de blusa de gola alta"></div></div>
         <div>
           <p class="etiqueta ouro" data-m="sobe">Sobre mim</p>
-          <h2 data-m="titulo">Muito prazer, <em>Isabelly.</em></h2>
-          <p data-m="sobe" data-ler>Sou cirurgiã-dentista e cuido do rosto e do sorriso como um conjunto: da limpeza e do clareamento à harmonização orofacial.</p>
+          <h2 data-m="titulo">Muito prazer, <em>Isa Moschini.</em></h2>
+          <p data-m="sobe" data-ler>Cirurgiã-dentista com atuação em odontologia e harmonização orofacial. Acredito que a beleza está no equilíbrio, na saúde e nos detalhes que tornam cada sorriso e cada rosto únicos.</p>
+          <p data-m="sobe" data-ler>Meu propósito é cuidar de cada paciente de forma individualizada, unindo conhecimento, técnica e sensibilidade estética. Na odontologia, valorizo a saúde, a função e a preservação do sorriso. Na harmonização orofacial, busco realçar a beleza natural, respeitando proporções e características individuais.</p>
+          <p data-m="sobe" data-ler>Mais do que transformar, acredito em valorizar o que cada pessoa tem de melhor, com leveza, naturalidade e cuidado em cada etapa.</p>
           <dl>
             <div data-m="linha"><dt>Registro</dt><dd>CRO-SP 175847</dd></div>
             <div data-m="linha"><dt>Atendimento</dt><dd>Tatuapé e Alphaville</dd></div>
@@ -91,34 +98,39 @@
         <h2 data-m="titulo">O que <em>eu faço</em></h2>
         <div class="cards">
         <article class="card" data-m="card">
-          <div class="cena "><svg class="tinta" width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path fill="#FBF1E4" opacity=".85" d="M186 60C174 69 166 82 163 98C160 115 155 126 147 140C139 154 129 163 126 170C125 177 134 179 142 181C140 187 133 191 131 196C131 202 139 203 144 204C137 208 133 213 136 219C139 224 143 226 142 232C140 244 149 257 166 256C190 254 210 240 224 222C226 250 224 274 214 300H286C292 254 268 238 262 210C256 182 268 168 266 138C262 86 214 92 186 60Z"/><path fill="#8A5A3C" opacity=".42" d="M186 60C200 49 218 43 238 44C286 40 322 76 318 128C315 164 296 182 302 214C308 244 330 262 326 300H286C292 254 268 238 262 210C256 182 268 168 266 138C262 86 214 92 186 60Z"/></svg><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M238 44C200 42 170 64 163 98C160 115 155 126 147 140C139 154 129 163 126 170C125 177 134 179 142 181C140 187 133 191 131 196C131 202 139 203 144 204C137 208 133 213 136 219C139 224 143 226 142 232C140 244 149 257 166 256C190 254 210 240 224 222C226 250 224 274 214 300"/><path pathLength="1" d="M186 60C214 92 262 86 266 138C268 168 256 182 262 210C268 238 292 254 286 300"/><path pathLength="1" d="M238 44C286 40 322 76 318 128C315 164 296 182 302 214C308 244 330 262 326 300"/><path pathLength="1" d="M168 134C176 128 188 128 196 134M172 146C180 141 188 142 193 147"/></svg><span class="falta">Foto: full face</span></div>
+          <div class="cena"><svg class="tinta" width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path fill="#FBF1E4" opacity=".85" d="M186 60C174 69 166 82 163 98C160 115 155 126 147 140C139 154 129 163 126 170C125 177 134 179 142 181C140 187 133 191 131 196C131 202 139 203 144 204C137 208 133 213 136 219C139 224 143 226 142 232C140 244 149 257 166 256C190 254 210 240 224 222C226 250 224 274 214 300H286C292 254 268 238 262 210C256 182 268 168 266 138C262 86 214 92 186 60Z"/><path fill="#8A5A3C" opacity=".42" d="M186 60C200 49 218 43 238 44C286 40 322 76 318 128C315 164 296 182 302 214C308 244 330 262 326 300H286C292 254 268 238 262 210C256 182 268 168 266 138C262 86 214 92 186 60Z"/></svg><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M238 44C200 42 170 64 163 98C160 115 155 126 147 140C139 154 129 163 126 170C125 177 134 179 142 181C140 187 133 191 131 196C131 202 139 203 144 204C137 208 133 213 136 219C139 224 143 226 142 232C140 244 149 257 166 256C190 254 210 240 224 222C226 250 224 274 214 300"/><path pathLength="1" d="M186 60C214 92 262 86 266 138C268 168 256 182 262 210C268 238 292 254 286 300"/><path pathLength="1" d="M238 44C286 40 322 76 318 128C315 164 296 182 302 214C308 244 330 262 326 300"/><path pathLength="1" d="M168 134C176 128 188 128 196 134M172 146C180 141 188 142 193 147"/></svg><span class="falta">Foto: full face</span></div>
           <div class="dito"><h3><i class="luz">01</i>Full face</h3>
-          <p data-ler>Um olhar para o rosto inteiro, e não para um ponto só. A avaliação mostra onde vale dar sustentação e contorno, e o plano pode ser feito em etapas.</p></div>
+          <p data-ler>Planejamento facial personalizado realizado com preenchedores à base de ácido hialurônico, buscando harmonizar os contornos, proporções e volumes do rosto, valorizando a beleza individual e preservando a naturalidade.</p></div>
         </article>
         <article class="card" data-m="card">
           <div class="cena c2"><svg class="tinta" width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path fill="#FFFDF6" opacity=".9" d="M96 194C136 158 214 156 262 196C214 222 142 222 96 194Z"/><circle fill="#A8834A" opacity=".75" cx="180" cy="188" r="21"/><circle fill="#4A2F22" opacity=".8" cx="180" cy="188" r="8"/></svg><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M92 142C132 106 200 100 262 130"/><path pathLength="1" d="M96 194C136 158 214 156 262 196C214 222 142 222 96 194Z"/><circle pathLength="1" cx="180" cy="188" r="21"/><circle pathLength="1" cx="180" cy="188" r="8"/><path pathLength="1" d="M262 196C276 192 288 184 298 174M244 180C256 174 266 166 274 156"/><path pathLength="1" class="leve" d="M104 96C152 74 214 72 268 92M120 68C160 54 210 53 252 66"/></svg><span class="falta">Foto: botox</span></div>
-          <div class="dito"><h3><i class="luz">02</i>Botox</h3>
-          <p data-ler>Toxina botulínica para suavizar as linhas de expressão da testa, entre as sobrancelhas e ao redor dos olhos, com cuidado para preservar a sua expressão.</p></div>
-        </article>
-        <article class="card" data-m="card">
-          <div class="cena c3"><svg class="tinta" width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path fill="#C98A74" opacity=".34" d="M36 112C90 84 140 138 200 110C260 82 310 136 364 108V228C310 256 260 202 200 230C140 258 90 204 36 232Z"/><path fill="#C98A74" opacity=".3" d="M36 112C90 84 140 138 200 110C260 82 310 136 364 108V148C310 176 260 122 200 150C140 178 90 124 36 152Z"/><circle fill="#D6A548" cx="146" cy="76" r="4"/><circle fill="#D6A548" cx="254" cy="70" r="5"/><circle fill="#D6A548" cx="204" cy="56" r="3"/></svg><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M36 112C90 84 140 138 200 110C260 82 310 136 364 108"/><path pathLength="1" d="M36 152C90 124 140 178 200 150C260 122 310 176 364 148"/><path pathLength="1" class="leve" d="M36 192C90 164 140 218 200 190C260 162 310 216 364 188M36 232C90 204 140 258 200 230C260 202 310 256 364 228"/><path pathLength="1" d="M92 128C104 160 80 186 92 216M200 128C212 160 188 190 200 220M308 128C320 160 296 188 308 216"/><circle pathLength="1" cx="146" cy="76" r="4"/><circle pathLength="1" cx="254" cy="70" r="5"/><circle pathLength="1" cx="204" cy="56" r="3"/></svg><span class="falta">Foto: bioestimulador de colágeno</span></div>
-          <div class="dito"><h3><i class="luz">03</i>Bioestimulador de colágeno</h3>
-          <p data-ler>Estimula a pele a produzir o próprio colágeno. Indicado para quem busca firmeza e qualidade de pele, com efeito gradual.</p></div>
+          <div class="dito"><h3><i class="luz">02</i>Toxina botulínica (Botox)</h3>
+          <p data-ler>Realizado com toxina botulínica, suaviza linhas de expressão e previne a formação de rugas, proporcionando uma aparência mais leve e descansada, sem perder a naturalidade.</p></div>
         </article>
         <article class="card" data-m="card">
           <div class="cena c3"><svg class="tinta" width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path fill="#BE7566" opacity=".62" d="M82 164C124 140 154 112 179 114C190 115 196 122 200 125C204 122 210 115 221 114C246 112 276 140 318 164C282 214 242 234 200 234C158 234 118 214 82 164Z"/><path fill="#FBE6DA" opacity=".4" d="M160 206C186 214 214 214 240 206C222 196 178 196 160 206Z"/></svg><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M82 164C124 140 154 112 179 114C190 115 196 122 200 125C204 122 210 115 221 114C246 112 276 140 318 164C282 214 242 234 200 234C158 234 118 214 82 164Z"/><path pathLength="1" d="M82 164C130 158 168 172 200 166C232 172 270 158 318 164"/><path pathLength="1" class="leve" d="M160 206C186 214 214 214 240 206"/></svg><span class="falta">Foto: preenchimento labial</span></div>
-          <div class="dito"><h3><i class="luz">04</i>Preenchimento labial</h3>
-          <p data-ler>Contorno, hidratação ou volume, na medida que combina com o seu rosto. Feito com ácido hialurônico.</p></div>
+          <div class="dito"><h3><i class="luz">03</i>Preenchimento labial</h3>
+          <p data-ler>Realizado com ácido hialurônico, valoriza o formato dos lábios, proporcionando definição, hidratação e volume na medida certa, respeitando a harmonia facial.</p></div>
         </article>
         <article class="card" data-m="card">
-          <div class="cena "><svg class="tinta" width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path fill="#FFFDF7" opacity=".95" d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><path fill="#D6A548" d="M296 74C298 90 304 96 320 98C304 100 298 106 296 122C294 106 288 100 272 98C288 96 294 90 296 74ZM104 158C105 168 109 172 119 173C109 174 105 178 104 188C103 178 99 174 89 173C99 172 103 168 104 158Z"/></svg><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><path pathLength="1" d="M296 74C298 90 304 96 320 98C304 100 298 106 296 122C294 106 288 100 272 98C288 96 294 90 296 74ZM104 158C105 168 109 172 119 173C109 174 105 178 104 188C103 178 99 174 89 173C99 172 103 168 104 158Z"/><path pathLength="1" class="leve" d="M160 120C164 112 170 108 178 107"/></svg><span class="falta">Foto: clareamento</span></div>
-          <div class="dito"><h3><i class="luz">05</i>Clareamento</h3>
-          <p data-ler>Clareia o tom dos dentes com acompanhamento profissional. Antes, uma avaliação confere se dentes e gengiva estão prontos.</p></div>
+          <div class="cena"><svg class="tinta" width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path fill="#C98A74" opacity=".34" d="M36 112C90 84 140 138 200 110C260 82 310 136 364 108V228C310 256 260 202 200 230C140 258 90 204 36 232Z"/><path fill="#C98A74" opacity=".3" d="M36 112C90 84 140 138 200 110C260 82 310 136 364 108V148C310 176 260 122 200 150C140 178 90 124 36 152Z"/><circle fill="#D6A548" cx="146" cy="76" r="4"/><circle fill="#D6A548" cx="254" cy="70" r="5"/><circle fill="#D6A548" cx="204" cy="56" r="3"/></svg><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M36 112C90 84 140 138 200 110C260 82 310 136 364 108"/><path pathLength="1" d="M36 152C90 124 140 178 200 150C260 122 310 176 364 148"/><path pathLength="1" class="leve" d="M36 192C90 164 140 218 200 190C260 162 310 216 364 188M36 232C90 204 140 258 200 230C260 202 310 256 364 228"/><path pathLength="1" d="M92 128C104 160 80 186 92 216M200 128C212 160 188 190 200 220M308 128C320 160 296 188 308 216"/><circle pathLength="1" cx="146" cy="76" r="4"/><circle pathLength="1" cx="254" cy="70" r="5"/><circle pathLength="1" cx="204" cy="56" r="3"/></svg><span class="falta">Foto: bioestimulador de colágeno</span></div>
+          <div class="dito"><h3><i class="luz">04</i>Bioestimulador de colágeno</h3>
+          <p data-ler>Realizado com substâncias bioestimuladoras, como ácido poli-L-láctico ou hidroxiapatita de cálcio, estimula a produção natural de colágeno, melhorando a firmeza, elasticidade e qualidade da pele de forma gradual.</p></div>
         </article>
         <article class="card" data-m="card">
-          <div class="cena c2"><svg class="tinta" width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path fill="#FFFDF7" opacity=".95" d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><circle fill="#FFFDF7" opacity=".8" cx="312" cy="112" r="9"/><circle fill="#FFFDF7" opacity=".8" cx="334" cy="88" r="5"/><circle fill="#FFFDF7" opacity=".8" cx="92" cy="176" r="6"/></svg><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><path pathLength="1" d="M76 214C120 250 150 178 200 168C252 158 280 206 328 150"/><circle pathLength="1" cx="312" cy="112" r="9"/><circle pathLength="1" cx="334" cy="88" r="5"/><circle pathLength="1" cx="92" cy="176" r="6"/></svg><span class="falta">Foto: limpeza</span></div>
-          <div class="dito"><h3><i class="luz">06</i>Limpeza</h3>
-          <p data-ler>Remove a placa e o tártaro que a escova não alcança. É o cuidado que mantém a gengiva saudável.</p></div>
+          <div class="cena c2"><svg class="tinta" width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path fill="#D79C84" opacity=".5" d="M40 150C80 142 120 152 160 149H240C280 146 320 154 360 148V246C310 258 250 240 200 248C150 256 100 238 40 248Z"/><path fill="#C98A74" opacity=".35" d="M40 206C100 196 150 214 200 206C250 198 310 216 360 204V246C310 258 250 240 200 248C150 256 100 238 40 248Z"/><path fill="#FFFDF6" opacity=".92" d="M168 40H232V92C232 101 226 107 218 108H182C174 107 168 101 168 92Z"/><path fill="#D6A548" opacity=".8" d="M168 62H232V74H168Z"/><circle fill="#D6A548" cx="172" cy="196" r="5"/><circle fill="#D6A548" cx="200" cy="212" r="6"/><circle fill="#D6A548" cx="228" cy="196" r="5"/><circle fill="#D6A548" cx="150" cy="222" r="3.5"/><circle fill="#D6A548" cx="250" cy="222" r="3.5"/></svg><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M168 40H232V92C232 101 226 107 218 108H182C174 107 168 101 168 92Z"/><path pathLength="1" d="M168 62H232M168 74H232"/><path pathLength="1" d="M184 108V172M195 108V184M206 108V184M217 108V172"/><path pathLength="1" d="M40 150C80 142 120 152 160 149H240C280 146 320 154 360 148"/><path pathLength="1" class="leve" d="M40 206C100 196 150 214 200 206C250 198 310 216 360 204M40 248C100 238 150 256 200 248C250 240 310 258 360 246"/><circle pathLength="1" cx="172" cy="196" r="5"/><circle pathLength="1" cx="200" cy="212" r="6"/><circle pathLength="1" cx="228" cy="196" r="5"/></svg><span class="falta">Foto: microagulhamento</span></div>
+          <div class="dito"><h3><i class="luz">05</i>Microagulhamento</h3>
+          <p data-ler>Procedimento realizado com dispositivo de microagulhas associado à técnica de Drug Delivery, que permite a permeação de ativos específicos na pele, selecionados de acordo com as necessidades individuais, auxiliando no tratamento de manchas, acne, textura, viço e sinais de envelhecimento.</p></div>
+        </article>
+        <article class="card" data-m="card">
+          <div class="cena c3"><svg class="tinta" width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path fill="#FFFDF7" opacity=".95" d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><circle fill="#FFFDF7" opacity=".8" cx="312" cy="112" r="9"/><circle fill="#FFFDF7" opacity=".8" cx="334" cy="88" r="5"/><circle fill="#FFFDF7" opacity=".8" cx="92" cy="176" r="6"/></svg><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><path pathLength="1" d="M76 214C120 250 150 178 200 168C252 158 280 206 328 150"/><circle pathLength="1" cx="312" cy="112" r="9"/><circle pathLength="1" cx="334" cy="88" r="5"/><circle pathLength="1" cx="92" cy="176" r="6"/></svg><span class="falta">Foto: limpeza</span></div>
+          <div class="dito"><h3><i class="luz">06</i>Limpeza dental</h3>
+          <p data-ler>Realizada com ultrassom odontológico, instrumentos específicos e pasta profilática, remove placa bacteriana, tártaro e resíduos acumulados, contribuindo para a saúde gengival e manutenção de um sorriso saudável.</p></div>
+        </article>
+        <article class="card" data-m="card">
+          <div class="cena"><svg class="tinta" width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path fill="#FFFDF7" opacity=".95" d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><path fill="#D6A548" d="M296 74C298 90 304 96 320 98C304 100 298 106 296 122C294 106 288 100 272 98C288 96 294 90 296 74ZM104 158C105 168 109 172 119 173C109 174 105 178 104 188C103 178 99 174 89 173C99 172 103 168 104 158Z"/></svg><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><path pathLength="1" d="M296 74C298 90 304 96 320 98C304 100 298 106 296 122C294 106 288 100 272 98C288 96 294 90 296 74ZM104 158C105 168 109 172 119 173C109 174 105 178 104 188C103 178 99 174 89 173C99 172 103 168 104 158Z"/><path pathLength="1" class="leve" d="M160 120C164 112 170 108 178 107"/></svg><span class="falta">Foto: clareamento</span></div>
+          <div class="dito"><h3><i class="luz">07</i>Clareamento dental</h3>
+          <p data-ler>Realizado com géis clareadores à base de peróxido de carbamida, promove dentes mais claros e um sorriso iluminado, reduzindo manchas e pigmentações sem perder a naturalidade.</p></div>
         </article>
         </div>
         <p class="outros" data-m="sobe" data-ler>Precisa de restauração ou de outro tratamento odontológico? <em>Também faço.</em> Começamos por uma avaliação, para ver o que o seu caso pede.</p>
@@ -180,7 +192,6 @@
         <div class="botoes">
           <a class="botao" data-m="botao" target="_blank" rel="noopener" href="https://wa.me/5511946403090?text=Ol%C3%A1%2C%20Dra.%20Isabelly%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20em%20Alphaville."><svg class="icone" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z"/><path d="M9 9.2c.3 2.2 2.6 4.6 5.8 5.8l1.3-1.4-2.2-1.1-.9.7a5 5 0 0 1-2.2-2.2l.7-.9L10.4 8Z"/></svg><span><strong>Alphaville</strong><small>Agende pelo WhatsApp</small></span><svg class="seta" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
           <a class="botao" data-m="botao" target="_blank" rel="noopener" href="https://wa.me/5511946403090?text=Ol%C3%A1%2C%20Dra.%20Isabelly%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20no%20Tatuap%C3%A9."><svg class="icone" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z"/><path d="M9 9.2c.3 2.2 2.6 4.6 5.8 5.8l1.3-1.4-2.2-1.1-.9.7a5 5 0 0 1-2.2-2.2l.7-.9L10.4 8Z"/></svg><span><strong>Tatuapé</strong><small>Agende pelo WhatsApp</small></span><svg class="seta" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
-          <a class="botao" data-m="botao" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Dra.%20Isabelly%20Moschini&amp;query_place_id=ChIJt_qA37SYsgYRRdWT0hMVl2M"><svg class="icone" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.8-6-6.8-11.2a6.8 6.8 0 0 1 13.6 0C18.8 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.4"/></svg><span><strong>Perfil no Google</strong><small>Avaliações e horários</small></span><svg class="seta" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
           <a class="botao" data-m="botao" target="_blank" rel="noopener" href="https://www.instagram.com/dra.isamoschini/"><svg class="icone" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="4.6"/><circle cx="12" cy="12" r="3.8"/><path d="M16.7 7.3h.01"/></svg><span><strong>Instagram</strong><small>@dra.isamoschini</small></span><svg class="seta" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
         </div>
       </div>
@@ -195,11 +206,23 @@
 
   <script>
     const raiz = document.documentElement, calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // Abertura: um toque pula; quem já viu nesta visita não vê de novo.
+    // Abertura: toca ao abrir e, um pouco mais rápida, ao recarregar. Um toque pula. Quem volta pelo botão "voltar" não vê de novo.
     const abertura = document.querySelector('.amanhecer');
     const pular = () => document.getAnimations().forEach(a => { if (a.timeline === document.timeline && a.effect.getComputedTiming().iterations !== Infinity) a.finish(); });
     abertura.addEventListener('click', pular);
-    try { if (sessionStorage.abertura || location.hash) requestAnimationFrame(pular); sessionStorage.abertura = 1; } catch (e) {}
+    {
+      const jeito = (performance.getEntriesByType('navigation')[0] || {}).type;
+      if (jeito === 'back_forward' || location.hash) requestAnimationFrame(pular);
+      else if (!calmo) {
+        // poeira dourada que se solta da linha quando ela se abre
+        for (let i = 0; i < 18; i++) {
+          const g = document.createElement('b'), r = Math.random;
+          g.style.cssText = `left:${(4 + i * 5.3 + r() * 3).toFixed(1)}%;--t:${(2 + r() * 3.5).toFixed(1)}px;--dx:${(r() * 90 - 45).toFixed(0)}px;--dy:${((i % 2 ? -1 : 1) * (70 + r() * 210)).toFixed(0)}px;--a:${(1.55 + r() * .4).toFixed(2)}s`;
+          abertura.append(g);
+        }
+        if (jeito === 'reload') requestAnimationFrame(() => document.getAnimations().forEach(a => { if (a.timeline === document.timeline && a.effect.getComputedTiming().iterations !== Infinity && a.animationName) a.playbackRate = 1.35; }));
+      }
+    }
 
     // Títulos: cada palavra vira uma peça, para surgirem uma a uma.
     document.querySelectorAll('[data-m=titulo]').forEach(el => {
@@ -230,7 +253,7 @@
       });
       partir(el);
       // começa quando o texto chega a esta altura da tela (1 = pé) e termina um pouco depois
-      const [de, dura] = el.closest('ol') ? [.68, .13] : [.86, .3];
+      const [de, dura] = el.closest('ol') ? [.68, .13] : el.closest('.sobre') ? [.74, .12] : [.86, .3];
       return { el, palavras, de, dura, lidas: 0 };
     });
 
