@@ -164,6 +164,12 @@ dd { font-size: 16px; }
 .cena svg { width: 74%; height: auto; fill: none; stroke: var(--marrom); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .cena .leve { opacity: .4; }
 .cena img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Fotos: retrato 4:5. "troca" alterna duas fotos no mesmo quadro; "selo" marca antes e depois. */
+.card .cena.real { aspect-ratio: 4 / 5; }
+.troca img + img { opacity: 0; } .js .troca img + img { animation: troca 10s ease-in-out infinite; } .js .troca:not(.viva) img + img { animation-play-state: paused; }
+@keyframes troca { 0%, 38% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
+.selo { position: absolute; left: 10px; bottom: 10px; padding: 4px 11px 5px; border-radius: 20px; background: rgba(42,25,16,.62); color: #F7F0E6; font-size: 12px; letter-spacing: .05em; }
+.lado .depois { left: calc(50% + 12px); } .pilha .antes { bottom: calc(50% + 12px); }
 .cena .falta { position: absolute; left: 12px; bottom: 12px; }
 .card h3 { display: flex; align-items: baseline; gap: 12px; margin-top: 18px; font: 400 29px/1.12 var(--titulo); }
 .card h3 i { font-size: 19px; color: #8A6632; }
@@ -190,7 +196,9 @@ ol p { margin-top: 7px; font-size: 16px; font-weight: 300; line-height: 1.6; col
 .trilho::-webkit-scrollbar { display: none; }
 .caso { flex: 0 0 min(78vw, 366px); scroll-snap-align: start; }
 .par { display: grid; gap: 3px; border-radius: 4px; overflow: hidden; }
-.par .cena { border-radius: 0; aspect-ratio: 4 / 3; }
+.par .cena { border-radius: 0; aspect-ratio: 9 / 8; }
+.passa { margin-top: 22px; } .passa button:disabled { opacity: .35; cursor: default; }
+.trilho.puxa { scroll-snap-type: none; cursor: grabbing; user-select: none; }
 .caso figcaption { margin-top: 14px; }
 .caso strong { display: block; font: 400 24px/1.2 var(--titulo); }
 .caso small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--marrom-2); }
@@ -450,12 +458,12 @@ a:active > .seta { transform: translateX(5px); }
   .aro { inset: -20px -24px -18px -16px; }
   .faz, .como, .casos { padding: 120px 0; }
   .cards { gap: 150px; margin-top: 72px; }
-  .card { display: grid; grid-template-columns: 7fr 5fr; gap: 84px; align-items: center; } .card:nth-child(even) { grid-template-columns: 5fr 7fr; } .card:nth-child(even) .cena { order: 2; }
+  .card { display: grid; grid-template-columns: 1fr 1fr; gap: 84px; align-items: center; } .card:nth-child(even) .cena { order: 2; }
   .card h3 { margin-top: 0; font-size: 46px; gap: 16px; } .card h3 i { font-size: 26px; } .card p { margin-top: 18px; font-size: 20px; }
   ol h3 { font-size: 30px; } ol p { font-size: 17px; } ol li { padding: 26px 0; }
   .outros { margin-top: 72px; font-size: 27px; }
   .como .duas { align-items: start; }
-  .trilho { padding: 0 max(48px, calc(50% - 542px)) 10px; scroll-padding-left: 48px; } .caso { flex-basis: 350px; }
+  .trilho { padding: 0 max(48px, calc(50% - 542px)) 10px; scroll-padding-left: max(48px, calc(50% - 542px)); } .caso { flex-basis: 350px; }
   .vozes { padding: 120px 0; } blockquote p { font-size: 46px; line-height: 1.14; } .falas { margin-top: 48px; }
   .botoes { grid-template-columns: 1fr 1fr; max-width: 700px; } .botao:nth-child(3) { grid-column: 1 / -1; width: calc(50% - 5px); justify-self: center; } .botao { height: 66px; }
   @keyframes viaja { from { transform: translate(calc(50vw - 48px - var(--m) * 1.3), calc(50svh - 22px - var(--m) * 1.06)) scale(2.6); stroke: var(--ouro-claro); } }
