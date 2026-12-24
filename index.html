@@ -14,7 +14,7 @@
   <link rel="icon" href="img/icone.png" type="image/png">
   <link rel="apple-touch-icon" href="img/icone.png">
   <link rel="preload" href="fontes/playfair.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="links.css?v=5">
+  <link rel="stylesheet" href="links.css?v=6">
 </head>
 <body>
   <!-- O "m" da logo, desenhado em vetor. Usado na abertura e no topo. -->
@@ -34,10 +34,12 @@
       <div class="retrato" role="img" aria-label="Retrato da Dra. Isabelly Moschini">
         <svg class="cel" viewBox="0 0 300 400" aria-hidden="true"><clipPath id="forma-c"><path d="M58 0C22 38-2 92 6 148C13 200 34 232 56 268C80 308 104 352 150 374C206 400 256 372 300 330V0Z"/></clipPath>
           <g clip-path="url(#forma-c)"><image class="foto" href="img/retrato.webp?v=5" x="-20" y="0" width="338" height="429"/></g>
-          <path class="fio" pathLength="1" d="M58 0C22 38-2 92 6 148C13 200 34 232 56 268C80 308 104 352 150 374C206 400 256 372 300 330"/></svg>
+          <path class="fio" pathLength="1" d="M58 0C22 38-2 92 6 148C13 200 34 232 56 268C80 308 104 352 150 374C206 400 256 372 300 330"/>
+          <defs><path id="curva-c" pathLength="1" d="M58 0C22 38-2 92 6 148C13 200 34 232 56 268C80 308 104 352 150 374C206 400 256 372 300 330"/></defs><g class="brilho"><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/></g></svg>
         <svg class="pc" viewBox="0 0 480 620" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><clipPath id="forma-p"><path d="M372 0C430 60 452 140 436 225C420 310 424 360 452 430C472 485 470 560 430 620H-900V0Z"/></clipPath>
           <g clip-path="url(#forma-p)"><image class="foto" href="img/retrato.webp?v=5" x="-15" y="-10" width="511" height="649"/></g>
-          <path class="fio" pathLength="1" d="M372 0C430 60 452 140 436 225C420 310 424 360 452 430C472 485 470 560 430 620"/></svg>
+          <path class="fio" pathLength="1" d="M372 0C430 60 452 140 436 225C420 310 424 360 452 430C472 485 470 560 430 620"/>
+          <defs><path id="curva-p" pathLength="1" d="M372 0C430 60 452 140 436 225C420 310 424 360 452 430C472 485 470 560 430 620"/></defs><g class="brilho"><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/></g></svg>
       </div>
       <svg class="marca" aria-hidden="true"><use href="#m"/></svg>
       <h1><span class="dra">Dra.</span> <span>Isabelly</span> <span>Moschini</span></h1>
@@ -74,7 +76,7 @@
     </div>
   </main>
 
-  <!-- Reflexo dourado nos botões: onde o aparelho informa a inclinação sem pedir permissão (Android), a luz
+  <!-- Reflexo dourado na linha da foto e nos botões: onde o aparelho informa a inclinação sem pedir permissão (Android), a luz
        acompanha a mão. No iPhone isso abriria um aviso de permissão, então lá a luz passa sozinha (links.css). -->
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

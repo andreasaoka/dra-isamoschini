@@ -23,11 +23,11 @@ a { color: inherit; text-decoration: none; }
 /* Fundo. Preso à página (não à tela), para não pular ao rolar. As manchas já vêm desfocadas;
    só posição, giro e tamanho são animados, o que é leve no celular. Para acelerar ou acalmar, mude os segundos. */
 .fundo { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #F5ECE0; pointer-events: none; }
-.fundo i { position: absolute; width: 130vw; aspect-ratio: 1; background: center / 100% no-repeat; will-change: transform; animation: 10s ease-in-out infinite alternate; }
+.fundo i { position: absolute; width: 130vw; aspect-ratio: 1; background: center / 100% no-repeat; will-change: transform; animation: 8s cubic-bezier(.38, .06, .62, .94) infinite alternate; }
 .o1 { left: -58vw; top: -34vw; background-image: url('img/onda-dourada.png') !important; opacity: .5; animation-name: flui-1 !important; }
-.o2 { left: 22vw; top: 78vw; background-image: url('img/onda-oliva.png') !important; opacity: .36; animation-name: flui-2 !important; animation-duration: 12s !important; }
-.o3 { left: -62vw; top: 118vw; background-image: url('img/onda-rose.png') !important; opacity: .36; animation-name: flui-3 !important; animation-duration: 13s !important; }
-.o4 { left: -24vw; top: 46vw; width: 112vw !important; background-image: url('img/onda-luz.png') !important; opacity: .85; animation-name: flui-4 !important; animation-duration: 8.5s !important; }
+.o2 { left: 22vw; top: 78vw; background-image: url('img/onda-oliva.png') !important; opacity: .36; animation-name: flui-2 !important; animation-duration: 9.6s !important; }
+.o3 { left: -62vw; top: 118vw; background-image: url('img/onda-rose.png') !important; opacity: .36; animation-name: flui-3 !important; animation-duration: 10.4s !important; }
+.o4 { left: -24vw; top: 46vw; width: 112vw !important; background-image: url('img/onda-luz.png') !important; opacity: .85; animation-name: flui-4 !important; animation-duration: 6.8s !important; }
 @keyframes flui-1 { from { transform: translate(-16%, -8%) rotate(-16deg); } to { transform: translate(22%, 20%) rotate(24deg) scale(1.14); } }
 @keyframes flui-2 { from { transform: translate(12%, 14%) rotate(18deg) scale(1.05); } to { transform: translate(-30%, -20%) rotate(-24deg) scale(.96); } }
 @keyframes flui-3 { from { transform: translate(-6%, 12%) rotate(-20deg); } to { transform: translate(34%, -18%) rotate(20deg) scale(1.14); } }
@@ -48,6 +48,17 @@ a { color: inherit; text-decoration: none; }
 .foto { transform-origin: 60% 40%; animation: assenta 2.6s 1.6s var(--suave) backwards; }
 @keyframes assenta { from { opacity: 0; transform: scale(1.07); } }
 .fio { fill: none; stroke: var(--ouro); stroke-width: 1.3; stroke-linecap: round; transform: translate(-8px, 7px); stroke-dasharray: 1.01; animation: escreve 1.9s 2.2s cubic-bezier(.45, .05, .2, 1) backwards; }
+/* A linha não muda: a luz são 12 traços quase transparentes por cima, cada um mais curto que o anterior, para acender e
+   apagar sem degraus. Usa a mesma --luz dos botões; começa 1 s antes, para o reflexo descer pela foto e chegar neles. */
+.retrato { animation: reflexo 7.5s 4.3s linear infinite; }
+.sensor .retrato { animation: none; }
+.brilho { fill: none; stroke-linecap: round; transform: translate(-8px, 7px); }
+.brilho use { stroke: #EFBC48; opacity: .2; stroke-dasharray: var(--l) 4; stroke-dashoffset: calc((var(--l) / 2 + .25 - var(--luz) * 1.5) * 1px); }
+.brilho use:nth-child(1) { --l: .400; stroke-width: 1.30; } .brilho use:nth-child(2) { --l: .368; stroke-width: 1.38; } .brilho use:nth-child(3) { --l: .336; stroke-width: 1.46; }
+.brilho use:nth-child(4) { --l: .304; stroke-width: 1.54; } .brilho use:nth-child(5) { --l: .272; stroke-width: 1.62; } .brilho use:nth-child(6) { --l: .240; stroke-width: 1.70; }
+.brilho use:nth-child(7) { --l: .208; stroke-width: 1.78; } .brilho use:nth-child(8) { --l: .176; stroke-width: 1.86; } .brilho use:nth-child(9) { --l: .144; stroke-width: 1.94; }
+.brilho use:nth-child(10) { --l: .112; stroke-width: 2.02; } .brilho use:nth-child(11) { --l: .080; stroke-width: 2.10; } .brilho use:nth-child(12) { --l: .048; stroke-width: 2.18; }
+.brilho use:nth-child(n+9) { stroke: #FFDF8E; opacity: .28; }
 .capa > .marca { position: absolute; z-index: 11; left: 24px; top: 26px; width: var(--m); stroke-width: 8; pointer-events: none; stroke-dasharray: 1.02;
   animation: escreve 1.3s .15s cubic-bezier(.5, .1, .3, 1) backwards, viaja 1.6s 1.6s cubic-bezier(.6, 0, .15, 1) backwards; }
 @keyframes escreve { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
@@ -59,7 +70,7 @@ h1 span:nth-child(1) { animation-delay: 2.45s; } h1 span:nth-child(2) { animatio
 @keyframes linha { from { clip-path: inset(0 -10% 110% -10%); transform: translateY(75%); } to { clip-path: inset(-10% -10% -25% -10%); transform: none; } }
 .oficio, h2, .nota, .outros, footer { animation: chega .9s var(--suave) backwards; }
 .local { animation: chega .9s var(--suave) backwards, reflexo 7.5s linear infinite; }
-.oficio { animation-delay: 2.75s; } h2 { animation-delay: 2.83s; } .local { animation-delay: 2.9s, 4.4s; } .local + .local { animation-delay: 2.98s, 4.75s; } .nota { animation-delay: 3.05s; } .outros { animation-delay: 3.1s; } footer { animation-delay: 3.18s; }
+.oficio { animation-delay: 2.75s; } h2 { animation-delay: 2.83s; } .local { animation-delay: 2.9s, 5.3s; } .local + .local { animation-delay: 2.98s, 5.65s; } .nota { animation-delay: 3.05s; } .outros { animation-delay: 3.1s; } footer { animation-delay: 3.18s; }
 @keyframes chega { from { opacity: 0; transform: translateY(16px); } }
 
 
@@ -110,7 +121,7 @@ footer { margin-top: 24px; font-size: 11.5px; line-height: 1.6; color: var(--mar
   .capa { --m: 96px; height: auto; }
   .retrato { left: 0; right: auto; width: 48vw; height: 100%; }
   .retrato .cel { display: none; } .retrato .pc { display: block; height: 100%; overflow: hidden; }
-  .fio { stroke-width: 1.4; transform: translate(9px, 5px); }
+  .fio { stroke-width: 1.4; transform: translate(9px, 5px); } .brilho { transform: translate(9px, 5px); }
   .capa > .marca { left: 40px; top: 36px; stroke: var(--marrom); }
   .capa h1 { left: calc(100% + 72px); bottom: auto; top: max(48px, calc(50dvh - 330px)); font-size: 60px; white-space: nowrap; }
   .conteudo { max-width: 600px; padding: calc(max(48px, 50dvh - 330px) + 178px) 72px 28px; }
