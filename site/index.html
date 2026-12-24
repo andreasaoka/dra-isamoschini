@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="../img/icone.png">
   <link rel="preload" href="../fontes/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../img/isabelly-2.webp" as="image">
-  <link rel="stylesheet" href="site.css?v=11">
+  <link rel="stylesheet" href="site.css?v=12">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <!-- A classe "rascunho" mostra as etiquetas do que falta enviar. Tirar a classe esconde todas. -->
@@ -67,7 +67,13 @@
           <dl>
             <div data-m="linha"><dt>Registro</dt><dd>CRO-SP 175847</dd></div>
             <div data-m="linha"><dt>Atendimento</dt><dd>Tatuapé e Alphaville</dd></div>
-            <div class="so-rascunho" data-m="linha"><dt>Formação</dt><dd><span class="falta">Faculdade, ano e cursos</span></dd></div>
+            <div class="formacao" data-m="linha"><dt>Formação</dt><dd><ul>
+              <li>Especialização em Harmonização Orofacial</li>
+              <li>Full face, bioestimuladores e microagulhamento<small>Instituto Prospere</small></li>
+              <li>Imersão em preenchimento labial e toxina botulínica</li>
+              <li>Mentoria em preenchimento labial</li>
+              <li>Atualização em endodontia</li>
+            </ul></dd></div>
           </dl>
         </div>
       </div>
@@ -170,7 +176,6 @@
         <button type="button" class="para" aria-label="Parar os resultados"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path class="ii" d="M9 6.5v11M15 6.5v11"/><path class="tri" d="M9 6.5v11l9-5.5z"/></svg></button>
         <button type="button" class="vai" aria-label="Próximo resultado"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></button>
       </div>
-      <p class="caixa miudo" data-m="sobe">Imagens publicadas com autorização dos pacientes. Cada caso é único e os resultados variam.</p>
     </section>
 
     <!-- COMENTÁRIOS: trechos literais das avaliações do Google, com o nome como aparece lá.
@@ -405,7 +410,7 @@
     {
       const trilho = document.querySelector('.trilho'), fita = trilho.querySelector('.fita'), reais = [...fita.children], n = reais.length;
       const [volta, para, vai] = document.querySelectorAll('.passa button');
-      const RITMO = 38; // pontos por segundo
+      const RITMO = 48; // pontos por segundo
       let passo = 1, volume = 1;
       const medirFita = () => { passo = reais[1].getBoundingClientRect().left - reais[0].getBoundingClientRect().left; volume = passo * n; }; // com as casas decimais, para a volta não ter degrau
       if (calmo) { // quem pediu menos movimento: faixa parada, que rola com o dedo ou com as setas
@@ -476,7 +481,7 @@
         // as fotos são preparadas um pouco antes de aparecer, para não falhar no meio do movimento
         new IntersectionObserver((l, o) => { if (l[0].isIntersecting) { o.disconnect(); fita.querySelectorAll('img').forEach(f => { f.loading = 'eager'; f.decode().catch(() => {}); }); } }, { rootMargin: '1200px 0px' }).observe(trilho);
         new IntersectionObserver(l => {
-          visivel = l[0].isIntersecting;
+          visivel = l[0].isIntersecting; raiz.classList.toggle('passando', visivel); // reflexos e vidro do topo descansam: o letreiro tem prioridade
           if (visivel && !chegou) { chegou = true; por(volume - 262); vel = 620; } // entrada: chega embalado e assenta no ritmo
           acordar();
         }, { threshold: .12 }).observe(trilho);
@@ -538,7 +543,7 @@
         const falta = alvo - luz;
         luz = Math.abs(falta) > 1.5 ? alvo : luz + falta * .12;
         // só nas peças que brilham e estão na tela, e nunca durante a rolagem: ela tem prioridade
-        if (performance.now() - rolou > 160) vivos.forEach(el => { if (!el.classList.contains('fundo')) el.style.setProperty('--luz', (luz - Math.floor(luz)).toFixed(3)); });
+        if (performance.now() - rolou > 160 && !raiz.classList.contains('passando')) vivos.forEach(el => { if (!el.classList.contains('fundo')) el.style.setProperty('--luz', (luz - Math.floor(luz)).toFixed(3)); });
         quadro = Math.abs(falta) > .001 ? requestAnimationFrame(passo) : 0;
       };
       addEventListener('deviceorientation', e => {
