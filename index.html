@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="img/icone.png">
   <link rel="preload" href="fontes/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="img/isabelly-2.webp" as="image">
-  <link rel="stylesheet" href="links.css?v=7">
+  <link rel="stylesheet" href="links.css?v=8">
 </head>
 <body>
   <!-- O "m" da logo, desenhado em vetor. -->
@@ -27,10 +27,10 @@
   <div class="amanhecer" aria-hidden="true" onclick="document.getAnimations().forEach(a=>{if(a.effect.getComputedTiming().iterations!==Infinity)a.finish()})"><i></i></div>
 
   <main>
-    <!-- Primeira tela: foto inteira, nome e os quatro botões -->
+    <!-- Primeira tela: foto inteira, nome e os botões -->
     <header class="capa">
       <div class="foto" role="img" aria-label="Retrato da Dra. Isabelly Moschini"></div>
-      <svg class="marca" aria-hidden="true"><use href="#m"/></svg>
+      <svg class="marca" width="74" height="60" aria-hidden="true"><use href="#m"/></svg>
       <p class="canto">CRO-SP 175847</p>
 
       <div class="texto">
@@ -40,24 +40,19 @@
         <!-- Para mudar a mensagem do WhatsApp, edite o texto depois de "text=". -->
         <nav class="botoes" aria-label="Agendamento e links">
         <a class="botao" target="_blank" rel="noopener" href="https://wa.me/5511946403090?text=Ol%C3%A1%2C%20Dra.%20Isabelly%21%20Vim%20pelo%20Instagram%20e%20gostaria%20de%20agendar%20uma%20consulta%20em%20Barueri%20ou%20Alphaville.">
-          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z"/><path d="M9 9.2c.3 2.2 2.6 4.6 5.8 5.8l1.3-1.4-2.2-1.1-.9.7a5 5 0 0 1-2.2-2.2l.7-.9L10.4 8Z"/></svg>
+          <svg class="icone" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z"/><path d="M9 9.2c.3 2.2 2.6 4.6 5.8 5.8l1.3-1.4-2.2-1.1-.9.7a5 5 0 0 1-2.2-2.2l.7-.9L10.4 8Z"/></svg>
           <span><strong>Barueri e Alphaville</strong><small>Agende pelo WhatsApp</small></span>
-          <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg>
+          <svg class="seta" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg>
         </a>
         <a class="botao" target="_blank" rel="noopener" href="https://wa.me/5511946403090?text=Ol%C3%A1%2C%20Dra.%20Isabelly%21%20Vim%20pelo%20Instagram%20e%20gostaria%20de%20agendar%20uma%20consulta%20no%20Tatuap%C3%A9.">
-          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z"/><path d="M9 9.2c.3 2.2 2.6 4.6 5.8 5.8l1.3-1.4-2.2-1.1-.9.7a5 5 0 0 1-2.2-2.2l.7-.9L10.4 8Z"/></svg>
+          <svg class="icone" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z"/><path d="M9 9.2c.3 2.2 2.6 4.6 5.8 5.8l1.3-1.4-2.2-1.1-.9.7a5 5 0 0 1-2.2-2.2l.7-.9L10.4 8Z"/></svg>
           <span><strong>Tatuapé</strong><small>Agende pelo WhatsApp</small></span>
-          <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg>
-        </a>
-        <a class="botao" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Dra.%20Isabelly%20Moschini&amp;query_place_id=ChIJt_qA37SYsgYRRdWT0hMVl2M">
-          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.8-6-6.8-11.2a6.8 6.8 0 0 1 13.6 0C18.8 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.4"/></svg>
-          <span><strong>Perfil no Google</strong><small>Avaliações e horários</small></span>
-          <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg>
+          <svg class="seta" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg>
         </a>
         <!-- Quando o site existir: trocar <div class="botao breve"> por <a class="botao" target="_blank" rel="noopener" href="ENDEREÇO">,
              </div> por </a>, "Em breve" pelo texto de apoio e copiar a seta dos outros botões. -->
         <div class="botao breve">
-          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.3-3.6-8.6s1.2-6.2 3.6-8.6Z"/></svg>
+          <svg class="icone" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.3-3.6-8.6s1.2-6.2 3.6-8.6Z"/></svg>
           <span><strong>Site</strong><small>Em breve</small></span>
         </div>
         </nav>
@@ -65,9 +60,11 @@
     </header>
 
     <!-- Bloco claro: a curva com o fio dourado, as cores em movimento e a frase que se revela ao rolar -->
-    <section class="claro">
-      <svg class="curva cel" viewBox="0 0 390 56" aria-hidden="true"><defs><path id="curva-c" pathLength="1" d="M0 40C58 10 116 4 178 22C246 42 306 48 390 8"/></defs><path class="papel" d="M0 40C58 10 116 4 178 22C246 42 306 48 390 8V57H0Z"/><path class="fio" pathLength="1" d="M0 40C58 10 116 4 178 22C246 42 306 48 390 8"/><g class="brilho"><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/></g></svg>
-      <svg class="curva pc" viewBox="0 0 1440 84" aria-hidden="true"><defs><path id="curva-p" pathLength="1" d="M0 62C210 8 430 2 700 34C960 66 1190 74 1440 14"/></defs><path class="papel" d="M0 62C210 8 430 2 700 34C960 66 1190 74 1440 14V85H0Z"/><path class="fio" pathLength="1" d="M0 62C210 8 430 2 700 34C960 66 1190 74 1440 14"/><g class="brilho"><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/></g></svg>
+    <section class="claro" id="mais">
+      <svg class="curva cel" width="390" height="56" viewBox="0 0 390 56" aria-hidden="true"><defs><path id="curva-c" pathLength="1" d="M0 40C58 10 116 4 178 22C246 42 306 48 390 8"/></defs><path class="papel" d="M0 40C58 10 116 4 178 22C246 42 306 48 390 8V57H0Z"/><path class="fio" pathLength="1" d="M0 40C58 10 116 4 178 22C246 42 306 48 390 8"/><g class="brilho"><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/><use href="#curva-c"/></g></svg>
+      <svg class="curva pc" width="1440" height="84" viewBox="0 0 1440 84" aria-hidden="true"><defs><path id="curva-p" pathLength="1" d="M0 62C210 8 430 2 700 34C960 66 1190 74 1440 14"/></defs><path class="papel" d="M0 62C210 8 430 2 700 34C960 66 1190 74 1440 14V85H0Z"/><path class="fio" pathLength="1" d="M0 62C210 8 430 2 700 34C960 66 1190 74 1440 14"/><g class="brilho"><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/></g></svg>
+      <!-- Convite para rolar: um pingente no fio dourado -->
+      <a class="desce" href="#mais" aria-label="Ver mais"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 13 12 19.5 18.5 13"/></svg></a>
       <div class="fundo" aria-hidden="true"><b class="o1"></b><b class="o2"></b><b class="o3"></b><b class="o4"></b></div>
       <h2 class="frase"><span class="p" style="--i:0">Cada</span> <span class="p" style="--i:1">rosto</span> <span class="p" style="--i:2">pede</span> <span class="p ouro" style="--i:3">um</span> <span class="p ouro" style="--i:4">olhar</span> <span class="p ouro" style="--i:5">só</span> <span class="p ouro" style="--i:6">seu.</span></h2>
       <p class="apoio">Odontologia e harmonização orofacial no Tatuapé, em Barueri e em Alphaville.</p>
@@ -75,7 +72,7 @@
   </main>
 
   <footer>
-    <svg class="marca" aria-hidden="true"><use href="#m"/></svg>
+    <svg class="marca" width="74" height="60" aria-hidden="true"><use href="#m"/></svg>
     <p class="assina">Dra. <em>Isabelly Moschini</em></p>
     <p class="etiqueta">Cirurgiã-dentista<i> · </i>CRO-SP 175847</p>
   </footer>
