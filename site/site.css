@@ -41,7 +41,12 @@ body:not(.rascunho) .so-rascunho { display: none; }
 
 /* Topo fixo: leva ao agendamento de qualquer ponto da página */
 .topo { position: fixed; z-index: 11; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; color: var(--marrom); pointer-events: none; }
-.topo::before { content: ''; position: absolute; inset: 0; background: rgba(245,236,224,.98); box-shadow: 0 1px 0 rgba(168,131,74,.3); opacity: 0; transition: opacity .4s; }
+/* vidro: o que passa por baixo aparece desfocado, e a borda de baixo se dissolve em vez de cortar */
+.topo::before { content: ''; position: absolute; inset: 0 0 -18px; background: rgba(245,236,224,.5); -webkit-backdrop-filter: blur(14px) saturate(1.35); backdrop-filter: blur(14px) saturate(1.35);
+  -webkit-mask: linear-gradient(#000 62%, transparent); mask: linear-gradient(#000 62%, transparent); opacity: 0; transition: opacity .45s, background-color .45s; }
+.topo.escuro::before { background-color: rgba(38,28,20,.34); }
+.topo .chama { transition: color .45s, scale .45s var(--suave); } .topo.escuro .chama { color: var(--creme); }
+.topo .marca { transition: stroke .45s; } .topo.escuro .marca { stroke: var(--creme); }
 .topo.cheio::before { opacity: 1; }
 .topo a { position: relative; pointer-events: auto; }
 .topo .marca { --m: 62px; width: var(--m); stroke: var(--marrom); stroke-dasharray: 1.02; transform-origin: 0 0; animation: escreve 1.3s .15s cubic-bezier(.5, .1, .3, 1) backwards, viaja 1.6s 1.6s cubic-bezier(.6, 0, .15, 1) backwards; }
@@ -224,9 +229,10 @@ a.botao:active { transform: scale(.985); }
 .assina { margin-bottom: 12px; font: 400 23px/1.2 var(--titulo); }
 .fim .etiqueta { color: rgba(247,240,230,.76); }
 
-/* Barra de progresso: cresce até o fim da página */
-.barra { position: fixed; z-index: 12; left: 0; right: 0; top: 0; height: 3px; background: rgba(168,131,74,.2); pointer-events: none; }
-.barra i { display: block; will-change: transform; height: 100%; background: linear-gradient(90deg, #96703A, var(--ouro-claro)); transform: scaleX(0); transform-origin: 0 0; }
+/* Barra de progresso: cresce até o fim da página, com um ponto de luz na ponta */
+.barra { position: fixed; z-index: 12; left: 0; right: 0; top: 0; height: 5px; background: rgba(120,84,40,.26); pointer-events: none; }
+.barra i { position: relative; display: block; will-change: transform; height: 100%; border-radius: 0 5px 5px 0; background: linear-gradient(90deg, #8A5F2A, #C6943F 55%, #F2CB74); box-shadow: 0 1px 7px rgba(214,160,62,.6); transform: translateX(-100%); }
+.barra i::after { content: ''; position: absolute; right: -4px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: #FFE9B0; box-shadow: 0 0 0 1.5px #C6943F, 0 0 12px 3px rgba(240,190,78,.75); }
 
 /* Movimentos de rolagem. O script põe .on quando a peça chega e .passou quando sai por cima; ao subir, desfaz.
    Só transform e opacity: a placa de vídeo faz sozinha e a rolagem não engasga. Um movimento por seção. */
@@ -240,7 +246,7 @@ a.botao:active { transform: scale(.985); }
 /* títulos: palavra por palavra, de trás de uma linha invisível */
 .w { display: inline-block; clip-path: inset(-.25em -.2em -.24em); }
 .w > span { display: inline-block; }
-.js [data-m=titulo] { transition: opacity .6s ease-out; }
+.js [data-m=titulo] { transition: opacity .6s ease-out, filter .6s ease-out; }
 .js .w > span { transform: translateY(135%); transition: transform var(--tw, 1.05s) var(--suave) calc(var(--i) * var(--dw, .08s)); }
 .js .on .w > span { transform: none; }
 /* retrato: endireita e aproxima, como quem se vira; o aro gira ao contrário */
@@ -263,10 +269,12 @@ a.botao:active { transform: scale(.985); }
 .js .video { --t: 1.4s; transform: scale(.84); }
 .js .video > video { transform: scale(1.22); transition: transform 1.7s var(--suave); }
 .js .video.on > video { transform: none; }
-/* frase: acende por palavra */
-.js .frase { transition: opacity .6s ease-out; }
-.js .p { opacity: .12; transition: opacity .9s calc(var(--i) * .17s) ease-out; }
-.js .on .p { opacity: 1; }
+/* frase: cada palavra sai do desfoque e entra em foco */
+.js .frase, .js .lados { transition: opacity .7s ease-out, filter .7s ease-out; }
+.js .p { opacity: .1; filter: blur(11px); transition: opacity 1s calc(var(--i) * .17s) ease-out, filter 1.1s calc(var(--i) * .17s) ease-out; }
+.js .on .p { opacity: 1; filter: blur(0); }
+/* ao trocar de seção, os títulos se dissolvem em desfoque */
+.js .frase.passou, .js .lados.passou, .js [data-m=titulo].passou { filter: blur(9px); }
 /* procedimentos: a moldura cresce e a cor sobe como um líquido, com a borda na curva dourada da capa.
    Camadas de baixo para cima: cor de fundo, tinta do desenho (ou foto), véu claro, traço. Só o véu e a moldura se movem. */
 .card .cena { isolation: isolate; view-timeline: --cena block; }
@@ -291,9 +299,19 @@ a.botao:active { transform: scale(.985); }
 .cena svg * { stroke-dasharray: 1.02; }
 .js .cena svg * { stroke-dashoffset: 1.02; transition: stroke-dashoffset 1.7s .5s cubic-bezier(.4, .1, .3, 1); }
 .js .on .cena svg * { stroke-dashoffset: 0; }
-.js .card h3, .js .card p { opacity: 0; transform: translateY(20px); transition: opacity .9s .35s ease-out, transform 1s .35s var(--suave); }
-.js .card p { transition-delay: .48s; }
-.js .card.on h3, .js .card.on p { opacity: 1; transform: none; }
+/* texto: aproxima quando chega ao meio da tela e recua quando sai */
+.dito { transform-origin: 0 50%; }
+.js .dito { opacity: .3; transform: scale(.86); transition: opacity .7s ease-out, transform .9s var(--suave); }
+.js .dito.foco { opacity: 1; transform: scale(1.03); }
+@supports (animation-timeline: view()) {
+  .js .dito { view-timeline: --dito block; opacity: 1; transform: none; transition: none; animation: aproxima linear both; animation-timeline: --dito; animation-range: cover 0% cover 100%; }
+}
+@keyframes aproxima { 0% { opacity: .15; transform: scale(.8); } 36%, 60% { opacity: 1; transform: scale(1.03); } 92%, 100% { opacity: .15; transform: scale(.82); } }
+/* leitura: as palavras acendem conforme a rolagem, e a mais nova fica dourada */
+.js .l { color: var(--apagada, rgba(100,70,55,.27)); transition: color .5s; }
+.js .l.lida { color: inherit; }
+.js .l.agora { color: #B07A24; transition-duration: .12s; }
+ol { --apagada: rgba(247,240,230,.27); } .js ol .l.agora { color: #F3CC79; }
 /* como eu trabalho: o painel se alarga, o fio desce passo a passo e cada passo desliza */
 .como::before { content: ''; position: absolute; inset: 0; background: var(--verde); border-radius: 34px 34px 0 0; }
 .js .como::before { transform: scaleX(.9); transition: transform 1.3s var(--suave); }
@@ -302,17 +320,20 @@ a.botao:active { transform: scale(.985); }
 ol::before, ol::after { content: ''; position: absolute; left: 0; top: 26px; bottom: 26px; width: 1px; background: rgba(221,192,138,.24); }
 ol::after { width: 2px; background: var(--ouro-claro); transform: scaleY(var(--fio, 1)); transform-origin: 0 0; transition: transform 1.4s var(--suave); }
 .js [data-m=passo] { transform: translateX(38px); }
+.js ol li > div { opacity: .5; transform: scale(.92); transform-origin: 0 50%; transition: opacity .6s ease-out, transform .8s var(--suave); }
+.js ol li > i { transform: scale(.92); transition: transform .8s var(--suave); }
+.js ol li.foco > div { opacity: 1; transform: scale(1.05); } .js ol li.foco > i { transform: scale(1.4); }
 /* resultados: chegam de lado, em leque */
 .js [data-m=caso] { --t: 1.2s; transform: translateX(110px) rotate(4deg); }
 .js .caso:nth-child(2) { --a: .12s; } .js .caso:nth-child(3) { --a: .24s; }
 /* comentários: chegam devagar */
 .js .vozes [data-m=titulo] { --tw: 1.6s; --dw: .13s; }
-.js [data-m=roda] { --t: 2s; --a: .25s; transform: translateY(22px); }
+.js [data-m=roda] { transform: translateY(22px); filter: blur(10px); transition: opacity 2s .25s ease-out, transform 2s .25s var(--suave), filter 1.7s .25s ease-out; }
+.js [data-m=roda].on { filter: blur(0); } .js [data-m=roda].passou { filter: blur(9px); transition-duration: .6s; transition-delay: 0s; }
 .js .vozes [data-m=sobe] { --t: 1.8s; --a: .3s; } .js .vozes [data-m=sobe]:not(.on) { translate: 0 12px; }
 /* agendar: as duas metades do título se encontram */
 .agenda { overflow: hidden; }
 .lados > * { display: inline-block; }
-.js .lados { transition: opacity .6s ease-out; }
 .js .lados > * { opacity: 0; transform: translateX(-11vw); transition: opacity 1.1s ease-out, transform 1.5s var(--suave); }
 .js .lados > em { transform: translateX(11vw); }
 .js .lados.on > * { opacity: 1; transform: none; }
@@ -349,9 +370,21 @@ ol li i { --b: var(--ouro-claro); --r1: #F0C766; --r2: #FFF8E4; justify-self: st
 .toque { position: fixed; z-index: 20; left: 0; top: 0; opacity: 0; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; pointer-events: none; will-change: transform, opacity; }
 .halo { background: radial-gradient(closest-side, rgba(236,186,84,.5), rgba(226,172,72,.24) 45%, rgba(226,172,72,0)); }
 .anel { width: 110px; height: 110px; margin: -55px 0 0 -55px; border: 1.5px solid #D9A441; box-shadow: 0 0 14px rgba(233,185,88,.55), inset 0 0 14px rgba(233,185,88,.4); }
-.chama, .js .linha.linha, .comando button, .pausa { transition: background-color .3s, opacity 1s ease-out, translate 1s var(--suave), scale .45s var(--suave); }
+.js .linha.linha, .comando button, .pausa { transition: background-color .3s, opacity 1s ease-out, translate 1s var(--suave), scale .45s var(--suave); }
 .chama:active, .linha:active, .comando button:active, .pausa:active { scale: .93; }
 a:active > .seta { transform: translateX(5px); }
+
+/* Mouse do computador */
+.rato { position: fixed; z-index: 30; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; will-change: transform; transition: opacity .35s; --cor: #A8772A; }
+.com-rato .rato { opacity: 1; } .com-rato, .com-rato * { cursor: none !important; }
+.rato-claro .rato { --cor: #F0CB80; }
+.ponto i { position: absolute; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: var(--cor); box-shadow: 0 0 10px rgba(233,185,88,.7); transition: scale .35s var(--suave), background-color .35s; }
+.argola i { position: absolute; display: grid; place-items: center; width: 92px; height: 92px; margin: -46px; border: 2.4px solid var(--cor); border-radius: 50%; background: rgba(233,185,88,0); scale: .44; transition: scale .5s var(--suave), background-color .4s, border-color .35s; }
+.argola svg { fill: none; stroke: var(--cor); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .3s; }
+.clarao { z-index: 9; background: none; } .clarao::before { content: ''; position: absolute; width: 380px; height: 380px; margin: -190px; border-radius: 50%; background: radial-gradient(closest-side, rgba(236,190,96,.24), rgba(236,190,96,.09) 50%, rgba(236,190,96,0)); }
+[data-rato=toca] .argola i { scale: .74; background: rgba(233,185,88,.2); } [data-rato=toca] .ponto i { scale: .55; }
+[data-rato=olha] .argola i { scale: .86; } [data-rato=puxa] .argola i { scale: .9; } [data-rato=puxa] .argola svg { opacity: 1; }
+.rato-aperta .argola i { scale: .34; background: rgba(233,185,88,.34); }
 
 /* Fora da tela, ondas e reflexos param */
 .desce:not(.viva)::before, .desce:not(.viva) svg, .luz:not(.viva), .luz:not(.viva)::after, .luz:not(.viva) .glint, .fundo:not(.viva) b, .curva:not(.viva), .botoes:not(.viva) .botao { animation-play-state: paused; }
@@ -364,7 +397,7 @@ a:active > .seta { transform: translateX(5px); }
   .n1, .n2 { animation: abre-1 linear both; animation-timeline: scroll(root); animation-range: 0 100vh; } .n2 { animation-name: abre-2; }
   .foto { animation: assenta 2.4s 1.6s var(--suave) backwards, aprofunda linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100vh; }
 }
-@keyframes cresce { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes cresce { from { transform: translateX(-100%); } to { transform: none; } }
 @keyframes some { to { opacity: 0; } }
 @keyframes abre-1 { to { transform: translateX(var(--v1, -16vw)); } }
 @keyframes abre-2 { to { transform: translateX(var(--v2, 16vw)); } }
@@ -372,7 +405,7 @@ a:active > .seta { transform: translateX(5px); }
 
 @media (max-width: 374px) { .etiqueta { font-size: 9.5px; letter-spacing: .12em; } }
 @media (hover: hover) { .comando button:hover { background: rgba(74,47,34,.08); } a.botao:hover { background-color: rgba(247,240,230,.2); } a:hover > .seta { transform: translateX(4px); } }
-@media (min-width: 640px) and (max-width: 859px) { .cards { grid-template-columns: 1fr 1fr; gap: 46px 24px; } .quadro { width: 52%; } }
+@media (min-width: 640px) and (max-width: 859px) { .cards { gap: 72px; } .card { display: grid; grid-template-columns: 1.1fr 1fr; gap: 34px; align-items: center; } .card h3 { margin-top: 0; } .card:nth-child(even) .cena { order: 2; } .quadro { width: 52%; } }
 
 @media (min-width: 860px) {
   h2 { font-size: min(5.6vw, 78px); }
@@ -400,8 +433,10 @@ a:active > .seta { transform: translateX(5px); }
   h1 { --v1: -8vw; --v2: 5vw; }
   .aro { inset: -20px -24px -18px -16px; }
   .faz, .como, .casos { padding: 120px 0; }
-  .cards { grid-template-columns: repeat(3, 1fr); gap: 64px 32px; margin-top: 56px; }
-  .card:nth-child(3n+2) { --de: 62%; --ate2: 55%; } .card:nth-child(3n) { --de: 79%; --ate2: 60%; }
+  .cards { gap: 150px; margin-top: 72px; }
+  .card { display: grid; grid-template-columns: 7fr 5fr; gap: 84px; align-items: center; } .card:nth-child(even) { grid-template-columns: 5fr 7fr; } .card:nth-child(even) .cena { order: 2; }
+  .card h3 { margin-top: 0; font-size: 46px; gap: 16px; } .card h3 i { font-size: 26px; } .card p { margin-top: 18px; font-size: 20px; }
+  ol h3 { font-size: 30px; } ol p { font-size: 17px; } ol li { padding: 26px 0; }
   .outros { margin-top: 72px; font-size: 27px; }
   .como .duas { align-items: start; }
   .trilho { padding: 0 max(48px, calc(50% - 542px)) 10px; scroll-padding-left: 48px; } .caso { flex-basis: 350px; }

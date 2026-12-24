@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="../img/icone.png">
   <link rel="preload" href="../fontes/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../img/isabelly-2.webp" as="image">
-  <link rel="stylesheet" href="site.css?v=7">
+  <link rel="stylesheet" href="site.css?v=8">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <!-- A classe "rascunho" mostra as etiquetas do que falta enviar. Tirar a classe esconde todas. -->
@@ -56,7 +56,7 @@
         <div>
           <p class="etiqueta ouro" data-m="sobe">Sobre mim</p>
           <h2 data-m="titulo">Muito prazer, <em>Isabelly.</em></h2>
-          <p data-m="sobe">Sou cirurgiã-dentista e cuido do rosto e do sorriso como um conjunto: da limpeza e do clareamento à harmonização orofacial.</p>
+          <p data-m="sobe" data-ler>Sou cirurgiã-dentista e cuido do rosto e do sorriso como um conjunto: da limpeza e do clareamento à harmonização orofacial.</p>
           <dl>
             <div data-m="linha"><dt>Registro</dt><dd>CRO-SP 175847</dd></div>
             <div data-m="linha"><dt>Atendimento</dt><dd>Tatuapé e Alphaville</dd></div>
@@ -84,43 +84,44 @@
 
     <!-- PROCEDIMENTOS: foto e explicação juntas, sem lista repetida, a pedido dela. Para usar uma foto,
          trocar os dois <svg> de dentro de .cena por <img src="..." alt="..."> e apagar a etiqueta "falta".
-         A foto entra no mesmo efeito: a moldura cresce e a imagem sobe com a curva dourada. -->
+         A foto entra no mesmo efeito: a moldura cresce e a imagem sobe com a curva dourada.
+         O texto pode ser trocado à vontade: quem tem "data-ler" acende sozinho, palavra por palavra. -->
     <section class="faz" id="procedimentos">
       <div class="caixa">
         <h2 data-m="titulo">O que <em>eu faço</em></h2>
         <div class="cards">
         <article class="card" data-m="card">
           <div class="cena "><svg class="tinta" width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path fill="#FBF1E4" opacity=".85" d="M186 60C174 69 166 82 163 98C160 115 155 126 147 140C139 154 129 163 126 170C125 177 134 179 142 181C140 187 133 191 131 196C131 202 139 203 144 204C137 208 133 213 136 219C139 224 143 226 142 232C140 244 149 257 166 256C190 254 210 240 224 222C226 250 224 274 214 300H286C292 254 268 238 262 210C256 182 268 168 266 138C262 86 214 92 186 60Z"/><path fill="#8A5A3C" opacity=".42" d="M186 60C200 49 218 43 238 44C286 40 322 76 318 128C315 164 296 182 302 214C308 244 330 262 326 300H286C292 254 268 238 262 210C256 182 268 168 266 138C262 86 214 92 186 60Z"/></svg><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M238 44C200 42 170 64 163 98C160 115 155 126 147 140C139 154 129 163 126 170C125 177 134 179 142 181C140 187 133 191 131 196C131 202 139 203 144 204C137 208 133 213 136 219C139 224 143 226 142 232C140 244 149 257 166 256C190 254 210 240 224 222C226 250 224 274 214 300"/><path pathLength="1" d="M186 60C214 92 262 86 266 138C268 168 256 182 262 210C268 238 292 254 286 300"/><path pathLength="1" d="M238 44C286 40 322 76 318 128C315 164 296 182 302 214C308 244 330 262 326 300"/><path pathLength="1" d="M168 134C176 128 188 128 196 134M172 146C180 141 188 142 193 147"/></svg><span class="falta">Foto: full face</span></div>
-          <h3><i class="luz">01</i>Full face</h3>
-          <p>Um olhar para o rosto inteiro, e não para um ponto só. A avaliação mostra onde vale dar sustentação e contorno, e o plano pode ser feito em etapas.</p>
+          <div class="dito"><h3><i class="luz">01</i>Full face</h3>
+          <p data-ler>Um olhar para o rosto inteiro, e não para um ponto só. A avaliação mostra onde vale dar sustentação e contorno, e o plano pode ser feito em etapas.</p></div>
         </article>
         <article class="card" data-m="card">
           <div class="cena c2"><svg class="tinta" width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path fill="#FFFDF6" opacity=".9" d="M96 194C136 158 214 156 262 196C214 222 142 222 96 194Z"/><circle fill="#A8834A" opacity=".75" cx="180" cy="188" r="21"/><circle fill="#4A2F22" opacity=".8" cx="180" cy="188" r="8"/></svg><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M92 142C132 106 200 100 262 130"/><path pathLength="1" d="M96 194C136 158 214 156 262 196C214 222 142 222 96 194Z"/><circle pathLength="1" cx="180" cy="188" r="21"/><circle pathLength="1" cx="180" cy="188" r="8"/><path pathLength="1" d="M262 196C276 192 288 184 298 174M244 180C256 174 266 166 274 156"/><path pathLength="1" class="leve" d="M104 96C152 74 214 72 268 92M120 68C160 54 210 53 252 66"/></svg><span class="falta">Foto: botox</span></div>
-          <h3><i class="luz">02</i>Botox</h3>
-          <p>Toxina botulínica para suavizar as linhas de expressão da testa, entre as sobrancelhas e ao redor dos olhos, com cuidado para preservar a sua expressão.</p>
+          <div class="dito"><h3><i class="luz">02</i>Botox</h3>
+          <p data-ler>Toxina botulínica para suavizar as linhas de expressão da testa, entre as sobrancelhas e ao redor dos olhos, com cuidado para preservar a sua expressão.</p></div>
         </article>
         <article class="card" data-m="card">
           <div class="cena c3"><svg class="tinta" width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path fill="#C98A74" opacity=".34" d="M36 112C90 84 140 138 200 110C260 82 310 136 364 108V228C310 256 260 202 200 230C140 258 90 204 36 232Z"/><path fill="#C98A74" opacity=".3" d="M36 112C90 84 140 138 200 110C260 82 310 136 364 108V148C310 176 260 122 200 150C140 178 90 124 36 152Z"/><circle fill="#D6A548" cx="146" cy="76" r="4"/><circle fill="#D6A548" cx="254" cy="70" r="5"/><circle fill="#D6A548" cx="204" cy="56" r="3"/></svg><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M36 112C90 84 140 138 200 110C260 82 310 136 364 108"/><path pathLength="1" d="M36 152C90 124 140 178 200 150C260 122 310 176 364 148"/><path pathLength="1" class="leve" d="M36 192C90 164 140 218 200 190C260 162 310 216 364 188M36 232C90 204 140 258 200 230C260 202 310 256 364 228"/><path pathLength="1" d="M92 128C104 160 80 186 92 216M200 128C212 160 188 190 200 220M308 128C320 160 296 188 308 216"/><circle pathLength="1" cx="146" cy="76" r="4"/><circle pathLength="1" cx="254" cy="70" r="5"/><circle pathLength="1" cx="204" cy="56" r="3"/></svg><span class="falta">Foto: bioestimulador de colágeno</span></div>
-          <h3><i class="luz">03</i>Bioestimulador de colágeno</h3>
-          <p>Estimula a pele a produzir o próprio colágeno. Indicado para quem busca firmeza e qualidade de pele, com efeito gradual.</p>
+          <div class="dito"><h3><i class="luz">03</i>Bioestimulador de colágeno</h3>
+          <p data-ler>Estimula a pele a produzir o próprio colágeno. Indicado para quem busca firmeza e qualidade de pele, com efeito gradual.</p></div>
         </article>
         <article class="card" data-m="card">
           <div class="cena c3"><svg class="tinta" width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path fill="#BE7566" opacity=".62" d="M82 164C124 140 154 112 179 114C190 115 196 122 200 125C204 122 210 115 221 114C246 112 276 140 318 164C282 214 242 234 200 234C158 234 118 214 82 164Z"/><path fill="#FBE6DA" opacity=".4" d="M160 206C186 214 214 214 240 206C222 196 178 196 160 206Z"/></svg><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M82 164C124 140 154 112 179 114C190 115 196 122 200 125C204 122 210 115 221 114C246 112 276 140 318 164C282 214 242 234 200 234C158 234 118 214 82 164Z"/><path pathLength="1" d="M82 164C130 158 168 172 200 166C232 172 270 158 318 164"/><path pathLength="1" class="leve" d="M160 206C186 214 214 214 240 206"/></svg><span class="falta">Foto: preenchimento labial</span></div>
-          <h3><i class="luz">04</i>Preenchimento labial</h3>
-          <p>Contorno, hidratação ou volume, na medida que combina com o seu rosto. Feito com ácido hialurônico.</p>
+          <div class="dito"><h3><i class="luz">04</i>Preenchimento labial</h3>
+          <p data-ler>Contorno, hidratação ou volume, na medida que combina com o seu rosto. Feito com ácido hialurônico.</p></div>
         </article>
         <article class="card" data-m="card">
           <div class="cena "><svg class="tinta" width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path fill="#FFFDF7" opacity=".95" d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><path fill="#D6A548" d="M296 74C298 90 304 96 320 98C304 100 298 106 296 122C294 106 288 100 272 98C288 96 294 90 296 74ZM104 158C105 168 109 172 119 173C109 174 105 178 104 188C103 178 99 174 89 173C99 172 103 168 104 158Z"/></svg><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><path pathLength="1" d="M296 74C298 90 304 96 320 98C304 100 298 106 296 122C294 106 288 100 272 98C288 96 294 90 296 74ZM104 158C105 168 109 172 119 173C109 174 105 178 104 188C103 178 99 174 89 173C99 172 103 168 104 158Z"/><path pathLength="1" class="leve" d="M160 120C164 112 170 108 178 107"/></svg><span class="falta">Foto: clareamento</span></div>
-          <h3><i class="luz">05</i>Clareamento</h3>
-          <p>Clareia o tom dos dentes com acompanhamento profissional. Antes, uma avaliação confere se dentes e gengiva estão prontos.</p>
+          <div class="dito"><h3><i class="luz">05</i>Clareamento</h3>
+          <p data-ler>Clareia o tom dos dentes com acompanhamento profissional. Antes, uma avaliação confere se dentes e gengiva estão prontos.</p></div>
         </article>
         <article class="card" data-m="card">
           <div class="cena c2"><svg class="tinta" width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path fill="#FFFDF7" opacity=".95" d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><circle fill="#FFFDF7" opacity=".8" cx="312" cy="112" r="9"/><circle fill="#FFFDF7" opacity=".8" cx="334" cy="88" r="5"/><circle fill="#FFFDF7" opacity=".8" cx="92" cy="176" r="6"/></svg><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><path pathLength="1" d="M76 214C120 250 150 178 200 168C252 158 280 206 328 150"/><circle pathLength="1" cx="312" cy="112" r="9"/><circle pathLength="1" cx="334" cy="88" r="5"/><circle pathLength="1" cx="92" cy="176" r="6"/></svg><span class="falta">Foto: limpeza</span></div>
-          <h3><i class="luz">06</i>Limpeza</h3>
-          <p>Remove a placa e o tártaro que a escova não alcança. É o cuidado que mantém a gengiva saudável.</p>
+          <div class="dito"><h3><i class="luz">06</i>Limpeza</h3>
+          <p data-ler>Remove a placa e o tártaro que a escova não alcança. É o cuidado que mantém a gengiva saudável.</p></div>
         </article>
         </div>
-        <p class="outros" data-m="sobe">Precisa de restauração ou de outro tratamento odontológico? <em>Também faço.</em> Começamos por uma avaliação, para ver o que o seu caso pede.</p>
+        <p class="outros" data-m="sobe" data-ler>Precisa de restauração ou de outro tratamento odontológico? <em>Também faço.</em> Começamos por uma avaliação, para ver o que o seu caso pede.</p>
         <a class="linha" data-m="sobe" href="#agendar">Agendar avaliação <svg class="seta" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
       </div>
     </section>
@@ -130,10 +131,10 @@
       <div class="caixa duas">
         <div><h2 data-m="titulo">Como eu <em>trabalho</em></h2><p class="guia" data-m="sobe">Atendimento humanizado, da primeira conversa ao retorno.</p></div>
         <ol data-m="trilha">
-        <li data-m="passo"><i class="luz">01</i><div><h3>Acolhimento</h3><p>Você conta o que incomoda e o que deseja, sem pressa. Primeiro eu escuto, depois sugiro.</p></div></li>
-        <li data-m="passo"><i class="luz">02</i><div><h3>Planejamento individual</h3><p>Nenhum rosto é igual. O plano nasce da sua avaliação e só inclui o que faz sentido para você.</p></div></li>
-        <li data-m="passo"><i class="luz">03</i><div><h3>Procedimento com segurança</h3><p>Explico cada etapa antes de começar e sigo os protocolos de segurança do início ao fim.</p></div></li>
-        <li data-m="passo"><i class="luz">04</i><div><h3>Resultado com naturalidade</h3><p>A ideia é você se olhar no espelho e se reconhecer. E o acompanhamento continua depois.</p></div></li>
+        <li data-m="passo"><i class="luz">01</i><div><h3>Acolhimento</h3><p data-ler>Você conta o que incomoda e o que deseja, sem pressa. Primeiro eu escuto, depois sugiro.</p></div></li>
+        <li data-m="passo"><i class="luz">02</i><div><h3>Planejamento individual</h3><p data-ler>Nenhum rosto é igual. O plano nasce da sua avaliação e só inclui o que faz sentido para você.</p></div></li>
+        <li data-m="passo"><i class="luz">03</i><div><h3>Procedimento com segurança</h3><p data-ler>Explico cada etapa antes de começar e sigo os protocolos de segurança do início ao fim.</p></div></li>
+        <li data-m="passo"><i class="luz">04</i><div><h3>Resultado com naturalidade</h3><p data-ler>A ideia é você se olhar no espelho e se reconhecer. E o acompanhamento continua depois.</p></div></li>
         </ol>
       </div>
     </section>
@@ -215,6 +216,24 @@
       partir(el);
     });
 
+    // Leitura: cada palavra de um texto com data-ler vira uma peça, que acende conforme a rolagem.
+    const textos = calmo ? [] : [...document.querySelectorAll('[data-ler]')].map(el => {
+      const palavras = [];
+      const partir = no => [...no.childNodes].forEach(f => {
+        if (f.nodeType !== 3) return partir(f);
+        const pedaco = document.createDocumentFragment();
+        f.data.split(/(\s+)/).forEach(t => {
+          if (!t.trim()) return pedaco.append(t);
+          const s = document.createElement('span'); s.className = 'l'; s.textContent = t; palavras.push(s); pedaco.append(s);
+        });
+        f.replaceWith(pedaco);
+      });
+      partir(el);
+      // começa quando o texto chega a esta altura da tela (1 = pé) e termina um pouco depois
+      const [de, dura] = el.closest('ol') ? [.68, .13] : [.86, .3];
+      return { el, palavras, de, dura, lidas: 0 };
+    });
+
     // Animações de rolagem. A rolagem continua livre: nada trava nem pula.
     // Aqui só se troca a classe de cada bloco (data-m): "on" quando ele chega, "passou" quando sai por cima.
     // O movimento fica no CSS, com transform e opacity, que a placa de vídeo do celular faz sozinha.
@@ -223,6 +242,8 @@
     const topo = document.querySelector('.topo'), capa = document.querySelector('.capa'), barra = document.querySelector('.barra i'), trilha = document.querySelector('ol');
     const lim = v => Math.min(1, Math.max(0, v)), nativo = !calmo && CSS.supports('animation-timeline: scroll()');
     const pecas = [...document.querySelectorAll('[data-m]')].filter(el => el !== trilha).map(el => ({ el, tipo: el.dataset.m, estado: 0 }));
+    const focos = [...document.querySelectorAll('ol li, .dito')].map(el => ({ el, passo: el.matches('li'), foco: false }));
+    let escuros = [], fioA = -1;
     let tela = 0, fim = 1, altCapa = 0, quadroR = 0, rolou = 0;
     const altura = el => { let v = 0; for (; el; el = el.offsetParent) v += el.offsetTop; return v; };
     const medir = () => {
@@ -234,20 +255,43 @@
         p.entra = Math.min(t - tela * (CHEGA[p.tipo] || .88), fim - 90); p.volta = Math.min(p.entra - 20, t - tela * .98);
         p.sai = p.tipo === 'painel' ? Infinity : t + alt - 100; p.retoma = p.sai - 36;
       });
+      textos.forEach(x => { x.topo = altura(x.el); x.alt = x.el.offsetHeight; });
+      focos.forEach(x => { x.alt = x.el.offsetHeight; x.meio = altura(x.el) + x.alt / 2; });
+      // trechos escuros da página: neles o vidro do topo escurece e a logo clareia
+      escuros = ['.como', '.agenda', '.fim'].map(s => { const el = document.querySelector(s), a = altura(el); return [a, a + el.offsetHeight]; });
+      if (raiz.clientWidth < 860) escuros.push([125, altCapa]);
     };
     const pintar = () => {
       quadroR = 0;
-      const y = scrollY; let mudou = false;
-      topo.classList.toggle('cheio', y > altCapa - 90);
-      if (!nativo) { barra.style.transform = 'scaleX(' + lim(y / fim).toFixed(4) + ')'; if (!calmo && y < altCapa * 1.1) capa.parentElement.style.setProperty('--s', lim(y / tela).toFixed(3)); }
+      const y = scrollY;
+      topo.classList.toggle('cheio', y > 40); topo.classList.toggle('escuro', escuros.some(([a, b]) => y + 36 > a && y + 36 < b));
+      if (!nativo) { barra.style.transform = 'translateX(' + (lim(y / fim) * 100 - 100).toFixed(2) + '%)'; if (!calmo && y < altCapa * 1.1) capa.parentElement.style.setProperty('--s', lim(y / tela).toFixed(3)); }
       if (calmo) return;
       for (const p of pecas) {
         const e = p.estado, novo = y > (e === 2 ? p.retoma : p.sai) ? 2 : y > (e ? p.volta : p.entra) ? 1 : 0;
         if (novo === e) continue;
-        p.estado = novo; mudou = true;
+        p.estado = novo;
         p.el.classList.toggle('on', novo > 0); p.el.classList.toggle('passou', novo === 2);
       }
-      if (mudou) { const l = pecas.filter(p => p.tipo === 'passo'); trilha.style.setProperty('--fio', l.filter(p => p.estado).length / l.length); }
+      // leitura: só mexe nas palavras que mudaram; a mais nova fica dourada
+      for (const x of textos) {
+        const n = x.palavras.length, k = Math.round(lim((y + tela * x.de - x.topo) / (x.alt + tela * x.dura)) * n);
+        if (k === x.lidas) continue;
+        for (let i = Math.min(k, x.lidas); i < Math.max(k, x.lidas); i++) x.palavras[i].classList.toggle('lida', i < k);
+        if (x.agora) x.agora.classList.remove('agora');
+        x.agora = k > 0 && k < n ? x.palavras[k - 1] : null;
+        if (x.agora) x.agora.classList.add('agora');
+        x.lidas = k;
+      }
+      // foco: o passo mais perto do meio da tela salta; os outros recuam
+      const meio = y + tela * .52; let perto = null;
+      for (const x of focos) { x.dist = Math.abs(x.meio - meio); if (x.passo && x.dist < tela * .24 && (!perto || x.dist < perto.dist)) perto = x; }
+      for (const x of focos) {
+        const v = x.passo ? x === perto : x.dist < tela * .2 + x.alt / 2;
+        if (v !== x.foco) { x.foco = v; x.el.classList.toggle('foco', v); }
+      }
+      const l = focos.filter(x => x.passo), fio = l.filter(x => x.meio - x.alt / 2 < meio).length / l.length;
+      if (fio !== fioA) { fioA = fio; trilha.style.setProperty('--fio', fio); }
     };
     const pede = () => { rolou = performance.now(); if (!quadroR) quadroR = requestAnimationFrame(pintar); };
     const refaz = () => { medir(); pede(); };
@@ -277,6 +321,36 @@
       const halo = luzinha('halo', .25, [0], 650), anel = luzinha('anel', .12, [1], 750);
       addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && e.isPrimary) halo(e); }, { passive: true });
       addEventListener('click', e => { if (e.detail && !e.target.closest('.amanhecer')) anel(e); });
+    }
+
+    // Mouse, só no computador: um ponto dourado, um anel que vem atrás e uma luz suave. O anel abre no que é clicável.
+    if (!calmo && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const cria = (classe, dentro = '') => { const el = document.createElement('div'); el.className = 'rato ' + classe; el.setAttribute('aria-hidden', 'true'); el.innerHTML = dentro; document.body.append(el); return el; };
+      const luz = cria('clarao'), anel = cria('argola', '<i><svg width="58" height="20" viewBox="0 0 58 20"><path d="M9 4 3 10l6 6M49 4l6 6-6 6"/></svg></i>'), ponto = cria('ponto', '<i></i>');
+      const pos = (el, x, y) => { el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`; };
+      let mx = 0, my = 0, ax = 0, ay = 0, lx = 0, ly = 0, antes = 0, laco = 0;
+      const seguir = agora => {
+        const passou = Math.min(50, agora - antes); antes = agora;
+        const a = 1 - Math.exp(-passou / 70), b = 1 - Math.exp(-passou / 210);
+        ax += (mx - ax) * a; ay += (my - ay) * a; lx += (mx - lx) * b; ly += (my - ly) * b;
+        pos(anel, ax, ay); pos(luz, lx, ly);
+        laco = Math.abs(mx - lx) + Math.abs(my - ly) > .4 ? requestAnimationFrame(seguir) : 0;
+      };
+      const ler = alvo => {
+        if (!alvo || !alvo.closest) return;
+        const tipo = alvo.closest('a, button, video') ? 'toca' : alvo.closest('.falas, .trilho') ? 'puxa' : alvo.closest('.cena, .quadro') ? 'olha' : '';
+        raiz.dataset.rato = tipo; raiz.classList.toggle('rato-claro', !!alvo.closest('.como, .agenda, .fim, .video, .topo.escuro, .amanhecer'));
+      };
+      addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        mx = e.clientX; my = e.clientY; pos(ponto, mx, my);
+        if (!raiz.classList.contains('com-rato')) { raiz.classList.add('com-rato'); ax = lx = mx; ay = ly = my; ler(e.target); }
+        if (!laco) { antes = performance.now(); laco = requestAnimationFrame(seguir); }
+      }, { passive: true });
+      addEventListener('pointerover', e => { if (e.pointerType === 'mouse') ler(e.target); }, { passive: true });
+      addEventListener('pointerdown', e => { e.pointerType === 'mouse' ? raiz.classList.add('rato-aperta') : raiz.classList.remove('com-rato'); }, { passive: true });
+      ['pointerup', 'pointercancel', 'blur'].forEach(k => addEventListener(k, () => raiz.classList.remove('rato-aperta')));
+      raiz.addEventListener('pointerleave', () => raiz.classList.remove('com-rato'));
     }
 
     // Vídeo: só roda enquanto está na tela. Sem som, para o celular deixar começar sozinho.
