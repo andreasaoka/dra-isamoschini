@@ -12,7 +12,7 @@
   font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif; color: var(--cafe); -webkit-font-smoothing: antialiased;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: #F2E7D8; -webkit-text-size-adjust: 100%; }
+html { background: #F5ECE0; -webkit-text-size-adjust: 100%; }
 body { position: relative; min-height: 100dvh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--ouro); outline-offset: 3px; }
@@ -20,18 +20,18 @@ a { color: inherit; text-decoration: none; }
 
 .marca { display: block; fill: none; stroke: var(--ouro); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; aspect-ratio: 374 / 304; overflow: visible; }
 
-/* Parede. Fica presa à página (não à tela), para rolar junto com o retrato e não pular quando a barra do navegador some.
-   As imagens já vêm desfocadas; só rotação e deslocamento são animados, para não pesar no celular. */
-.parede { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(172deg, #EFE2D0, #F5ECE0 46%, #F1E6D8); pointer-events: none; }
-.parede i { position: absolute; background: center / contain no-repeat; will-change: transform; }
-.janela { left: -22vw; top: -8vw; width: 128vw; aspect-ratio: 2 / 3; background-image: url('img/janela.png') !important; opacity: .62; animation: nuvem 19s ease-in-out infinite alternate; }
-.ramo { aspect-ratio: 1; animation: gira 13s ease-in-out infinite alternate, anda 19s ease-in-out infinite alternate; }
-.r1 { left: 24vw; top: 92vw; width: 100vw; background-image: url('img/ramo-1.png') !important; opacity: .15; transform-origin: 92% 6%; }
-.r2 { left: -36vw; top: 128vw; width: 112vw; background-image: url('img/ramo-2.png') !important; opacity: .12; transform-origin: 8% 10%; animation-duration: 16s, 23s; animation-delay: -6s, -4s; }
-.r3 { left: -32vw; top: -16vw; width: 92vw; background-image: url('img/ramo-2.png') !important; opacity: .13; transform-origin: 8% 10%; animation-duration: 15s, 21s; animation-delay: -9s, -12s; }
-@keyframes gira { from { rotate: -1.3deg; } to { rotate: 1.5deg; } }
-@keyframes anda { from { translate: 0 -2px; } to { translate: 5px 4px; } }
-@keyframes nuvem { from { opacity: .44; } to { opacity: .74; } }
+/* Fundo. Preso à página (não à tela), para não pular ao rolar. As manchas já vêm desfocadas;
+   só posição, giro e tamanho são animados, o que é leve no celular. Para acelerar ou acalmar, mude os segundos. */
+.fundo { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #F5ECE0; pointer-events: none; }
+.fundo i { position: absolute; width: 130vw; aspect-ratio: 1; background: center / 100% no-repeat; will-change: transform; animation: 10s ease-in-out infinite alternate; }
+.o1 { left: -58vw; top: -34vw; background-image: url('img/onda-dourada.png') !important; opacity: .5; animation-name: flui-1 !important; }
+.o2 { left: 22vw; top: 78vw; background-image: url('img/onda-oliva.png') !important; opacity: .36; animation-name: flui-2 !important; animation-duration: 12s !important; }
+.o3 { left: -62vw; top: 118vw; background-image: url('img/onda-rose.png') !important; opacity: .36; animation-name: flui-3 !important; animation-duration: 13s !important; }
+.o4 { left: -24vw; top: 46vw; width: 112vw !important; background-image: url('img/onda-luz.png') !important; opacity: .85; animation-name: flui-4 !important; animation-duration: 8.5s !important; }
+@keyframes flui-1 { from { transform: translate(-16%, -8%) rotate(-16deg); } to { transform: translate(22%, 20%) rotate(24deg) scale(1.14); } }
+@keyframes flui-2 { from { transform: translate(12%, 14%) rotate(18deg) scale(1.05); } to { transform: translate(-30%, -20%) rotate(-24deg) scale(.96); } }
+@keyframes flui-3 { from { transform: translate(-6%, 12%) rotate(-20deg); } to { transform: translate(34%, -18%) rotate(20deg) scale(1.14); } }
+@keyframes flui-4 { from { transform: translate(-22%, 16%) rotate(24deg) scale(.95); } to { transform: translate(26%, -22%) rotate(-20deg) scale(1.1); } }
 
 /* Abertura: uma cena só. O verde é uma camada larga com a borda em degradê; ao deslizar, parece a luz entrando na sala. */
 .amanhecer { position: fixed; inset: 0; z-index: 10; overflow: hidden; animation: fecha 0s 3.5s forwards; }
@@ -39,12 +39,15 @@ a { color: inherit; text-decoration: none; }
 @keyframes luz { to { transform: translateX(-100%); } }
 @keyframes fecha { to { visibility: hidden; } }
 
-/* Topo: o retrato na parede, sem moldura nem borda */
+/* Topo: a foto inteira numa forma orgânica que nasce da borda da tela; o fio dourado repete a curva, como o traço da logo */
 .pagina { max-width: 480px; margin: 0 auto; }
 .capa { --m: 78px; position: relative; height: min(86vw, 412px); }
-.retrato { position: absolute; top: 3vw; right: 0; width: 59vw; overflow: hidden; } /* corta só na borda da tela */
-.retrato img { display: block; width: 80vw; max-width: none; height: auto; animation: assenta 2.4s 1.7s var(--suave) backwards; }
-@keyframes assenta { from { opacity: 0; transform: translate(14px, 6px) scale(1.035); } }
+.retrato { position: absolute; top: 0; right: 0; width: 69vw; pointer-events: none; }
+.retrato svg { display: block; width: 100%; height: auto; overflow: visible; }
+.retrato .pc { display: none; }
+.foto { transform-origin: 60% 40%; animation: assenta 2.6s 1.6s var(--suave) backwards; }
+@keyframes assenta { from { opacity: 0; transform: scale(1.07); } }
+.fio { fill: none; stroke: var(--ouro); stroke-width: 1.3; stroke-linecap: round; transform: translate(-8px, 7px); stroke-dasharray: 1.01; animation: escreve 1.9s 2.2s cubic-bezier(.45, .05, .2, 1) backwards; }
 .capa > .marca { position: absolute; z-index: 11; left: 24px; top: 26px; width: var(--m); stroke-width: 8; pointer-events: none; stroke-dasharray: 1.02;
   animation: escreve 1.3s .15s cubic-bezier(.5, .1, .3, 1) backwards, viaja 1.6s 1.6s cubic-bezier(.6, 0, .15, 1) backwards; }
 @keyframes escreve { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
@@ -85,16 +88,17 @@ footer { margin-top: 24px; font-size: 11.5px; line-height: 1.6; color: var(--mar
   .outros a:hover { border-color: var(--ouro); } .outros a:hover i { transform: translate(3px, -3px); }
 }
 
-@media (min-width: 481px) { .retrato { top: 14px; right: max(-84px, calc(240px - 50vw)); width: 370px; overflow: visible; } .retrato img { width: 100%; } h1 { font-size: 46px; } }
+@media (min-width: 481px) and (max-width: 859px) { .capa { height: 440px; } .retrato { right: calc(240px - 50vw); width: 330px; } h1 { font-size: 50px; } }
 
-/* Computador: ela à esquerda, o conteúdo à direita, na mesma parede */
+/* Computador: ela à esquerda, o conteúdo à direita, no mesmo fundo */
 @media (min-width: 860px) {
-  .janela { left: 2vw; top: -16vw; width: 62vw; }
-  .r1 { left: auto; right: -12vw; top: -9vw; width: 46vw; } .r2 { left: 44vw; top: 32vw; width: 40vw; } .r3 { left: -9vw; top: -7vw; width: 40vw; }
+  .fundo i { width: 62vw; } .o1 { left: 30vw; top: -20vw; } .o2 { left: 62vw; top: 22vw; } .o3 { left: 30vw; top: 32vw; } .o4 { left: 50vw; top: 2vw; width: 52vw !important; }
   .pagina { max-width: none; min-height: 100dvh; display: grid; grid-template-columns: 46vw 1fr; }
   .capa { --m: 96px; height: auto; }
-  .retrato { top: auto; right: auto; bottom: 0; left: 1vw; width: min(50vw, 78dvh); }
-  .capa > .marca { left: 40px; top: 36px; }
+  .retrato { left: 0; right: auto; width: 48vw; height: 100%; }
+  .retrato .cel { display: none; } .retrato .pc { display: block; height: 100%; overflow: hidden; }
+  .fio { stroke-width: 1.4; transform: translate(9px, 5px); }
+  .capa > .marca { left: 40px; top: 36px; stroke: var(--marrom); }
   .capa h1 { left: calc(100% + 72px); bottom: auto; top: max(48px, calc(50dvh - 330px)); font-size: 60px; white-space: nowrap; }
   .conteudo { max-width: 600px; padding: calc(max(48px, 50dvh - 330px) + 178px) 72px 28px; }
   @keyframes viaja { from { transform: translate(calc(50vw - 40px - var(--m) / 2), calc(50svh - 36px - var(--m) * .41)) scale(2.35); stroke: var(--ouro-claro); } }

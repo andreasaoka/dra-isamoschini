@@ -10,11 +10,11 @@
   <meta name="theme-color" content="#3E4C3E">
   <meta property="og:title" content="Dra. Isabelly Moschini · Cirurgiã-Dentista">
   <meta property="og:description" content="Odontologia e harmonização orofacial. Tatuapé, Alphaville e Barueri.">
-  <meta property="og:image" content="https://andreasaoka.github.io/dra-isamoschini/img/compartilhar.png">
+  <meta property="og:image" content="https://andreasaoka.github.io/dra-isamoschini/img/compartilhar.png?v=4">
   <link rel="icon" href="img/icone.png" type="image/png">
   <link rel="apple-touch-icon" href="img/icone.png">
   <link rel="preload" href="fontes/playfair.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="links.css?v=3">
+  <link rel="stylesheet" href="links.css?v=4">
 </head>
 <body>
   <!-- O "m" da logo, desenhado em vetor. Usado na abertura e no topo. -->
@@ -22,15 +22,23 @@
     <symbol id="m" viewBox="376 222 374 304"><path pathLength="1" d="M408 461C392 452 383 425 391 393C402 352 431 323 467 303C500 285 523 268 523 248C523 234 508 233 497 238C480 246 471 272 466 306L435 514C452 468 478 420 505 380C523 353 545 340 557 343C569 346 561 377 555 405C549 434 541 462 542 474C543 485 552 482 559 471C575 448 590 424 607 406C622 390 640 385 648 395C656 405 647 428 644 452C640 487 655 511 683 511C707 511 726 498 737 479"/></symbol>
   </svg>
 
-  <!-- Parede: luz de janela e sombra de ramos de oliveira. O retrato fica nesta mesma parede. -->
-  <div class="parede" aria-hidden="true"><i class="janela"></i><i class="ramo r1"></i><i class="ramo r2"></i><i class="ramo r3"></i></div>
+  <!-- Fundo: ondas de cor da paleta, com a mesma curva da moldura da foto, em movimento lento e contínuo. -->
+  <div class="fundo" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
 
   <!-- Abertura: a logo se escreve no verde, a luz entra e o "m" segue para o lugar dele no topo. Um toque pula. -->
   <div class="amanhecer" aria-hidden="true" onclick="document.getAnimations().forEach(a=>{if(a.effect.getComputedTiming().iterations!==Infinity)a.finish()})"><i></i></div>
 
   <main class="pagina">
     <header class="capa">
-      <div class="retrato"><img src="img/isabelly.webp" width="756" height="918" alt="Retrato da Dra. Isabelly Moschini"></div>
+      <!-- Foto inteira, com a parede dela. A forma orgânica é só a moldura: uma para celular, outra para computador. -->
+      <div class="retrato" role="img" aria-label="Retrato da Dra. Isabelly Moschini">
+        <svg class="cel" viewBox="0 0 300 400" aria-hidden="true"><clipPath id="forma-c"><path d="M58 0C22 38-2 92 6 148C13 200 34 232 56 268C80 308 104 352 150 374C206 400 256 372 300 330V0Z"/></clipPath>
+          <g clip-path="url(#forma-c)"><image class="foto" href="img/retrato.webp" x="-20" y="0" width="338" height="429"/></g>
+          <path class="fio" pathLength="1" d="M58 0C22 38-2 92 6 148C13 200 34 232 56 268C80 308 104 352 150 374C206 400 256 372 300 330"/></svg>
+        <svg class="pc" viewBox="0 0 480 620" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><clipPath id="forma-p"><path d="M372 0C430 60 452 140 436 225C420 310 424 360 452 430C472 485 470 560 430 620H-900V0Z"/></clipPath>
+          <g clip-path="url(#forma-p)"><image class="foto" href="img/retrato.webp" x="-15" y="-10" width="511" height="649"/></g>
+          <path class="fio" pathLength="1" d="M372 0C430 60 452 140 436 225C420 310 424 360 452 430C472 485 470 560 430 620"/></svg>
+      </div>
       <svg class="marca" aria-hidden="true"><use href="#m"/></svg>
       <h1><span class="dra">Dra.</span> <span>Isabelly</span> <span>Moschini</span></h1>
     </header>
