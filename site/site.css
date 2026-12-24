@@ -5,14 +5,14 @@
 
 :root {
   --creme: #F7F0E6; --papel: #F5ECE0; --marrom: #4A2F22; --cafe: #2A1910; --marrom-2: #644637;
-  --ouro: #A8834A; --ouro-claro: #DDC08A; --verde: #3E4C3E;
+  --ouro: #A8834A; --ouro-claro: #DDC08A; --verde: #3E4C3E; --nude: #D6C6B8;
   --suave: cubic-bezier(.22, .8, .24, 1);
   --titulo: 'Cormorant Garamond', Georgia, serif;
   --s: 0; /* rolagem na capa, para navegadores sem animação ligada à rolagem */
   font-family: 'Jost', 'Segoe UI', system-ui, sans-serif; color: var(--cafe); -webkit-font-smoothing: antialiased;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; background: var(--verde); -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; background: var(--nude); -webkit-text-size-adjust: 100%; }
 main { overflow-x: hidden; overflow-x: clip; }
 body { position: relative; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
@@ -33,19 +33,20 @@ h2 em { color: #96703A; }
 .rascunho .falta::before { content: 'Enviar · '; color: #8A6632; }
 body:not(.rascunho) .so-rascunho { display: none; }
 
-/* Abertura: a logo se escreve, a curva dourada nasce embaixo dela e a tela verde se parte ali, como uma cortina.
-   Atrás do verde vem um pano dourado, um instante depois. Só transform e opacity. */
+/* Abertura: a logo se escreve, a curva dourada nasce embaixo dela e a tela nude (tom do fundo da foto da capa) se parte ali, como uma cortina.
+   Atrás dela vem um pano champanhe, um instante depois. Só transform e opacity. */
 .amanhecer { --y: calc(50vh + 74px); --y: calc(50svh + 74px); position: fixed; inset: 0; z-index: 10; overflow: hidden; animation: fecha 0s 3.3s forwards; }
-.pano { position: absolute; left: -1px; right: -1px; background: var(--cor); --cor: var(--verde); will-change: transform; animation: 1.25s 1.62s cubic-bezier(.72, 0, .18, 1) forwards; }
+.pano { position: absolute; left: -1px; right: -1px; background: var(--cor); --cor: var(--nude); will-change: transform; animation: 1.25s 1.62s cubic-bezier(.72, 0, .18, 1) forwards; }
 .pano svg { position: absolute; left: 0; width: 100%; height: 56px; }
 .orla { fill: var(--cor); stroke: var(--cor); stroke-width: 3; overflow: visible; }
 .cima { top: 0; height: var(--y); animation-name: sobe-pano; } .cima svg { top: calc(100% - .5px); }
 .baixo { top: calc(var(--y) + 56px); bottom: -2px; animation-name: desce-pano; } .baixo svg { bottom: calc(100% - .5px); }
-.tras { --cor: #DDBD7E; animation-delay: 1.71s; }
-.cima.tras { background: linear-gradient(to top, #DDBD7E, #EFDDB9 90px, #F7EEDD 260px); } .baixo.tras { background: linear-gradient(#DDBD7E, #EFDDB9 90px, #F7EEDD 260px); }
-.risco { fill: none; stroke: #F0C666; stroke-width: 2; filter: drop-shadow(0 0 5px rgba(240,198,102,.75)); animation: nasce .95s .7s cubic-bezier(.6, 0, .2, 1) backwards; }
-.facho { position: absolute; left: -10%; right: -10%; top: calc(var(--y) - 72px); height: 200px; opacity: 0; background: radial-gradient(closest-side, rgba(255,236,186,.95), rgba(240,198,102,.45) 45%, rgba(240,198,102,0)); animation: facho 1.15s 1.45s ease-out; }
-.amanhecer b { position: absolute; top: calc(var(--y) + 26px); width: var(--t); height: var(--t); border-radius: 50%; background: #FFE3A0; box-shadow: 0 0 8px 1px rgba(240,198,102,.8); opacity: 0; animation: poeira 1.5s var(--a) cubic-bezier(.15, .6, .3, 1); }
+.cima { background: linear-gradient(to top, var(--nude), #E6DACE 75%); } .baixo { background: linear-gradient(var(--nude), #E0D2C5 80%); }
+.tras { --cor: #E3CB9C; animation-delay: 1.71s; }
+.cima.tras { background: linear-gradient(to top, #E3CB9C, #EEDFC2 90px, #F7EEDD 260px); } .baixo.tras { background: linear-gradient(#E3CB9C, #EEDFC2 90px, #F7EEDD 260px); }
+.risco { fill: none; stroke: #B0813C; stroke-width: 1.6; filter: drop-shadow(0 0 5px rgba(255,240,206,.9)); animation: nasce .95s .7s cubic-bezier(.6, 0, .2, 1) backwards; }
+.facho { position: absolute; left: -10%; right: -10%; top: calc(var(--y) - 72px); height: 200px; opacity: 0; background: radial-gradient(closest-side, rgba(255,248,230,.98), rgba(250,228,180,.5) 45%, rgba(250,228,180,0)); animation: facho 1.15s 1.45s ease-out; }
+.amanhecer b { position: absolute; top: calc(var(--y) + 26px); width: var(--t); height: var(--t); border-radius: 50%; background: #B98A42; box-shadow: 0 0 7px 1px rgba(255,238,198,.9); opacity: 0; animation: poeira 1.5s var(--a) cubic-bezier(.15, .6, .3, 1); }
 @keyframes sobe-pano { to { transform: translateY(calc(-100% - 62px)); } }
 @keyframes desce-pano { to { transform: translateY(calc(100% + 62px)); } }
 @keyframes nasce { from { clip-path: inset(-20px 50%); } to { clip-path: inset(-20px 0); } }
@@ -67,7 +68,7 @@ body:not(.rascunho) .so-rascunho { display: none; }
 .chama { padding: 12px 0; font-size: 11.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; animation: chega .9s 2.8s var(--suave) backwards; }
 .chama::after { content: ''; display: block; height: 1px; margin-top: 4px; background: var(--ouro); }
 @keyframes escreve { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
-@keyframes viaja { from { transform: translate(calc(50vw - 24px - var(--m) * 1.3), calc(50svh - 16px - var(--m) * 1.06)) scale(2.6); stroke: var(--ouro-claro); } }
+@keyframes viaja { from { transform: translate(calc(50vw - 24px - var(--m) * 1.3), calc(50svh - 16px - var(--m) * 1.06)) scale(2.6); } }
 @keyframes assenta { from { scale: 1.2; } }
 @keyframes chega { from { opacity: 0; transform: translateY(16px); } }
 
@@ -192,13 +193,17 @@ ol p { margin-top: 7px; font-size: 16px; font-weight: 300; line-height: 1.6; col
 
 /* Resultados: desliza com o dedo, no movimento natural do celular */
 .casos { padding: 84px 0 78px; background: var(--papel); }
-.trilho { display: flex; gap: 16px; margin-top: 32px; padding: 0 24px 10px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 24px; scrollbar-width: none; }
+.trilho { margin-top: 32px; overflow-x: auto; scrollbar-width: none; }
+.fita { display: flex; gap: 16px; width: max-content; padding: 0 24px 10px; }
+.trilho.letreiro { overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.letreiro .fita { will-change: transform; } .letreiro img { pointer-events: none; }
 .trilho::-webkit-scrollbar { display: none; }
-.caso { flex: 0 0 min(78vw, 366px); scroll-snap-align: start; }
+.caso { flex: 0 0 min(78vw, 366px); }
 .par { display: grid; gap: 3px; border-radius: 4px; overflow: hidden; }
 .par .cena { border-radius: 0; aspect-ratio: 9 / 8; }
 .passa { margin-top: 22px; } .passa button:disabled { opacity: .35; cursor: default; }
-.trilho.puxa { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.trilho.puxa { cursor: grabbing; }
+.para .tri, .para.parado .ii { display: none; } .para.parado .tri { display: block; }
 .caso figcaption { margin-top: 14px; }
 .caso strong { display: block; font: 400 24px/1.2 var(--titulo); }
 .caso small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--marrom-2); }
@@ -347,9 +352,8 @@ ol::after { width: 2px; background: var(--ouro-claro); transform: scaleY(var(--f
 .js ol li > div { opacity: .5; transform: scale(.92); transform-origin: 0 50%; transition: opacity .6s ease-out, transform .8s var(--suave); }
 .js ol li > i { transform: scale(.92); transition: transform .8s var(--suave); }
 .js ol li.foco > div { opacity: 1; transform: scale(1.05); } .js ol li.foco > i { transform: scale(1.4); }
-/* resultados: chegam de lado, em leque */
-.js [data-m=caso] { --t: 1.2s; transform: translateX(110px) rotate(4deg); }
-.js .caso:nth-child(2) { --a: .12s; } .js .caso:nth-child(3) { --a: .24s; }
+/* resultados: a faixa clareia enquanto chega embalada (o embalo está no script) */
+.js [data-m=faixa] { --t: .9s; transform: none; }
 /* comentários: chegam devagar */
 .js .vozes [data-m=titulo] { --tw: 1.6s; --dw: .13s; }
 .js [data-m=roda] { transform: translateY(22px); filter: blur(10px); transition: opacity 2s .25s ease-out, transform 2s .25s var(--suave), filter 1.7s .25s ease-out; }
@@ -463,10 +467,10 @@ a:active > .seta { transform: translateX(5px); }
   ol h3 { font-size: 30px; } ol p { font-size: 17px; } ol li { padding: 26px 0; }
   .outros { margin-top: 72px; font-size: 27px; }
   .como .duas { align-items: start; }
-  .trilho { padding: 0 max(48px, calc(50% - 542px)) 10px; scroll-padding-left: max(48px, calc(50% - 542px)); } .caso { flex-basis: 350px; }
+  .fita { padding: 0 max(48px, calc(50vw - 542px)) 10px; } .caso { flex-basis: 350px; }
   .vozes { padding: 120px 0; } blockquote p { font-size: 46px; line-height: 1.14; } .falas { margin-top: 48px; }
   .botoes { grid-template-columns: 1fr 1fr; max-width: 700px; } .botao:nth-child(3) { grid-column: 1 / -1; width: calc(50% - 5px); justify-self: center; } .botao { height: 66px; }
-  @keyframes viaja { from { transform: translate(calc(50vw - 48px - var(--m) * 1.3), calc(50svh - 22px - var(--m) * 1.06)) scale(2.6); stroke: var(--ouro-claro); } }
+  @keyframes viaja { from { transform: translate(calc(50vw - 48px - var(--m) * 1.3), calc(50svh - 22px - var(--m) * 1.06)) scale(2.6); } }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
