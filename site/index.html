@@ -18,8 +18,7 @@
   <link rel="apple-touch-icon" href="../img/icone.png">
   <link rel="preload" href="../fontes/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../img/isabelly-2.webp" as="image">
-  <link rel="stylesheet" href="site.css?v=2">
-  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="site.css?v=5">
 </head>
 <!-- A classe "rascunho" mostra as etiquetas do que falta enviar. Tirar a classe esconde todas. -->
 <body class="rascunho">
@@ -27,6 +26,8 @@
     <symbol id="m" viewBox="376 222 374 304"><path pathLength="1" d="M408 461C392 452 383 425 391 393C402 352 431 323 467 303C500 285 523 268 523 248C523 234 508 233 497 238C480 246 471 272 466 306L435 514C452 468 478 420 505 380C523 353 545 340 557 343C569 346 561 377 555 405C549 434 541 462 542 474C543 485 552 482 559 471C575 448 590 424 607 406C622 390 640 385 648 395C656 405 647 428 644 452C640 487 655 511 683 511C707 511 726 498 737 479"/></symbol>
   </svg>
   <div class="amanhecer" aria-hidden="true"><i></i></div>
+
+  <div class="barra" aria-hidden="true"><i></i></div>
 
   <header class="topo">
     <a href="#inicio" aria-label="Início"><svg class="marca" width="62" height="50" aria-hidden="true"><use href="#m"/></svg></a>
@@ -49,131 +50,141 @@
       <svg class="curva pc" width="1440" height="84" viewBox="0 0 1440 84" aria-hidden="true"><defs><path id="curva-p" pathLength="1" d="M0 62C210 8 430 2 700 34C960 66 1190 74 1440 14"/></defs><path class="papel" d="M0 62C210 8 430 2 700 34C960 66 1190 74 1440 14V85H0Z"/><path class="fio" pathLength="1" d="M0 62C210 8 430 2 700 34C960 66 1190 74 1440 14"/><g class="brilho"><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/><use href="#curva-p"/></g></svg>
       <a class="desce" href="#sobre" aria-label="Ver mais"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 13 12 19.5 18.5 13"/></svg></a>
       <div class="caixa duas">
-        <img class="retrato surge" src="img/retrato.webp" width="1179" height="1497" loading="lazy" alt="Dra. Isabelly Moschini de blusa de gola alta">
-        <div class="surge">
-          <p class="etiqueta ouro">Sobre mim</p>
-          <h2>Muito prazer, <em>Isabelly.</em></h2>
-          <p>Sou cirurgiã-dentista e cuido do rosto e do sorriso como um conjunto: da limpeza e do clareamento à harmonização orofacial.</p>
+        <div class="retrato" data-m="retrato"><img src="img/retrato.webp?v=2" width="1179" height="1497" loading="lazy" alt="Dra. Isabelly Moschini de blusa de gola alta"></div>
+        <div>
+          <p class="etiqueta ouro" data-m="sobe">Sobre mim</p>
+          <h2 data-m="titulo">Muito prazer, <em>Isabelly.</em></h2>
+          <p data-m="sobe">Sou cirurgiã-dentista e cuido do rosto e do sorriso como um conjunto: da limpeza e do clareamento à harmonização orofacial.</p>
           <dl>
-            <div><dt>Registro</dt><dd>CRO-SP 175847</dd></div>
-            <div><dt>Atendimento</dt><dd>Tatuapé e Alphaville</dd></div>
-            <div class="so-rascunho"><dt>Formação</dt><dd><span class="falta">Faculdade, ano e cursos</span></dd></div>
+            <div data-m="linha"><dt>Registro</dt><dd>CRO-SP 175847</dd></div>
+            <div data-m="linha"><dt>Atendimento</dt><dd>Tatuapé e Alphaville</dd></div>
+            <div class="so-rascunho" data-m="linha"><dt>Formação</dt><dd><span class="falta">Faculdade, ano e cursos</span></dd></div>
           </dl>
         </div>
       </div>
     </section>
 
-    <!-- VÍDEO: sem texto embaixo, a pedido dela. Quando chegar, trocar o conteúdo de .video por
-         <video src="video.mp4" autoplay muted loop playsinline></video>
-         Atenção: a Resolução CFO 196/2019 proíbe divulgar vídeo do procedimento sendo feito. -->
-    <section class="filme so-rascunho">
-      <div class="video"><svg class="marca" width="120" height="98" aria-hidden="true"><use href="#m"/></svg><span class="falta">Vídeo da Isabelly</span></div>
+    <!-- VÍDEO: sem texto embaixo e sem som, a pedido dela. Dez segundos em laço, montados a partir do vídeo da clínica. -->
+    <div class="dupla">
+    <section class="filme" aria-label="A Dra. Isabelly em atendimento">
+      <div class="video" data-m="cinema">
+        <video src="video/isabelly.mp4" poster="video/capa.webp" width="648" height="1008" muted loop playsinline preload="metadata" aria-label="Dra. Isabelly preparando, avaliando e atendendo pacientes no consultório"></video>
+        <button type="button" class="pausa" aria-label="Pausar o vídeo"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path class="ii" d="M8 5v14M16 5v14"/><path class="tri" d="M8 5l11 7-11 7Z"/></svg></button>
+      </div>
     </section>
 
     <!-- FRASE: uma só, sem texto de apoio, a pedido dela -->
     <section class="claro">
       <div class="fundo" aria-hidden="true"><b class="o1"></b><b class="o2"></b><b class="o3"></b><b class="o4"></b></div>
-      <h2 class="frase"><span class="p" style="--i:0">Cada</span> <span class="p" style="--i:1">rosto</span> <span class="p" style="--i:2">pede</span> <span class="p ouro" style="--i:3">um</span> <span class="p ouro" style="--i:4">olhar</span> <span class="p ouro" style="--i:5">só</span> <span class="p ouro" style="--i:6">seu.</span></h2>
+      <h2 class="frase" data-m="frase"><span class="p" style="--i:0">Cada</span> <span class="p" style="--i:1">rosto</span> <span class="p" style="--i:2">pede</span> <span class="p ouro" style="--i:3">um</span> <span class="p ouro" style="--i:4">olhar</span> <span class="p ouro" style="--i:5">só</span> <span class="p ouro" style="--i:6">seu.</span></h2>
     </section>
+    </div>
 
     <!-- PROCEDIMENTOS: foto e explicação juntas, sem lista repetida, a pedido dela. Para usar uma foto,
          trocar o <svg> de dentro de .cena por <img src="..." alt="..."> e apagar a etiqueta "falta". -->
     <section class="faz" id="procedimentos">
       <div class="caixa">
-        <h2 class="surge">O que <em>eu faço</em></h2>
+        <h2 data-m="titulo">O que <em>eu faço</em></h2>
         <div class="cards">
-        <article class="card surge">
-          <div class="cena "><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path d="M238 44C200 42 170 64 163 98C160 115 155 126 147 140C139 154 129 163 126 170C125 177 134 179 142 181C140 187 133 191 131 196C131 202 139 203 144 204C137 208 133 213 136 219C139 224 143 226 142 232C140 244 149 257 166 256C190 254 210 240 224 222C226 250 224 274 214 300"/><path d="M186 60C214 92 262 86 266 138C268 168 256 182 262 210C268 238 292 254 286 300"/><path d="M238 44C286 40 322 76 318 128C315 164 296 182 302 214C308 244 330 262 326 300"/><path d="M168 134C176 128 188 128 196 134M172 146C180 141 188 142 193 147"/></svg><span class="falta">Foto: full face</span></div>
+        <article class="card" data-m="card">
+          <div class="cena "><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M238 44C200 42 170 64 163 98C160 115 155 126 147 140C139 154 129 163 126 170C125 177 134 179 142 181C140 187 133 191 131 196C131 202 139 203 144 204C137 208 133 213 136 219C139 224 143 226 142 232C140 244 149 257 166 256C190 254 210 240 224 222C226 250 224 274 214 300"/><path pathLength="1" d="M186 60C214 92 262 86 266 138C268 168 256 182 262 210C268 238 292 254 286 300"/><path pathLength="1" d="M238 44C286 40 322 76 318 128C315 164 296 182 302 214C308 244 330 262 326 300"/><path pathLength="1" d="M168 134C176 128 188 128 196 134M172 146C180 141 188 142 193 147"/></svg><span class="falta">Foto: full face</span></div>
           <h3><i>01</i>Full face</h3>
           <p>Um olhar para o rosto inteiro, e não para um ponto só. A avaliação mostra onde vale dar sustentação e contorno, e o plano pode ser feito em etapas.</p>
         </article>
-        <article class="card surge">
-          <div class="cena c2"><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path d="M92 142C132 106 200 100 262 130"/><path d="M96 194C136 158 214 156 262 196C214 222 142 222 96 194Z"/><circle cx="180" cy="188" r="21"/><circle cx="180" cy="188" r="8"/><path d="M262 196C276 192 288 184 298 174M244 180C256 174 266 166 274 156"/><path class="leve" d="M104 96C152 74 214 72 268 92M120 68C160 54 210 53 252 66"/></svg><span class="falta">Foto: botox</span></div>
+        <article class="card" data-m="card">
+          <div class="cena c2"><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M92 142C132 106 200 100 262 130"/><path pathLength="1" d="M96 194C136 158 214 156 262 196C214 222 142 222 96 194Z"/><circle pathLength="1" cx="180" cy="188" r="21"/><circle pathLength="1" cx="180" cy="188" r="8"/><path pathLength="1" d="M262 196C276 192 288 184 298 174M244 180C256 174 266 166 274 156"/><path pathLength="1" class="leve" d="M104 96C152 74 214 72 268 92M120 68C160 54 210 53 252 66"/></svg><span class="falta">Foto: botox</span></div>
           <h3><i>02</i>Botox</h3>
           <p>Toxina botulínica para suavizar as linhas de expressão da testa, entre as sobrancelhas e ao redor dos olhos, com cuidado para preservar a sua expressão.</p>
         </article>
-        <article class="card surge">
-          <div class="cena c3"><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path d="M36 112C90 84 140 138 200 110C260 82 310 136 364 108"/><path d="M36 152C90 124 140 178 200 150C260 122 310 176 364 148"/><path class="leve" d="M36 192C90 164 140 218 200 190C260 162 310 216 364 188M36 232C90 204 140 258 200 230C260 202 310 256 364 228"/><path d="M92 128C104 160 80 186 92 216M200 128C212 160 188 190 200 220M308 128C320 160 296 188 308 216"/><circle cx="146" cy="76" r="4"/><circle cx="254" cy="70" r="5"/><circle cx="204" cy="56" r="3"/></svg><span class="falta">Foto: bioestimulador de colágeno</span></div>
+        <article class="card" data-m="card">
+          <div class="cena c3"><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M36 112C90 84 140 138 200 110C260 82 310 136 364 108"/><path pathLength="1" d="M36 152C90 124 140 178 200 150C260 122 310 176 364 148"/><path pathLength="1" class="leve" d="M36 192C90 164 140 218 200 190C260 162 310 216 364 188M36 232C90 204 140 258 200 230C260 202 310 256 364 228"/><path pathLength="1" d="M92 128C104 160 80 186 92 216M200 128C212 160 188 190 200 220M308 128C320 160 296 188 308 216"/><circle pathLength="1" cx="146" cy="76" r="4"/><circle pathLength="1" cx="254" cy="70" r="5"/><circle pathLength="1" cx="204" cy="56" r="3"/></svg><span class="falta">Foto: bioestimulador de colágeno</span></div>
           <h3><i>03</i>Bioestimulador de colágeno</h3>
           <p>Estimula a pele a produzir o próprio colágeno. Indicado para quem busca firmeza e qualidade de pele, com efeito gradual.</p>
         </article>
-        <article class="card surge">
-          <div class="cena c3"><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path d="M82 164C124 140 154 112 179 114C190 115 196 122 200 125C204 122 210 115 221 114C246 112 276 140 318 164C282 214 242 234 200 234C158 234 118 214 82 164Z"/><path d="M82 164C130 158 168 172 200 166C232 172 270 158 318 164"/><path class="leve" d="M160 206C186 214 214 214 240 206"/></svg><span class="falta">Foto: preenchimento labial</span></div>
+        <article class="card" data-m="card">
+          <div class="cena c3"><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M82 164C124 140 154 112 179 114C190 115 196 122 200 125C204 122 210 115 221 114C246 112 276 140 318 164C282 214 242 234 200 234C158 234 118 214 82 164Z"/><path pathLength="1" d="M82 164C130 158 168 172 200 166C232 172 270 158 318 164"/><path pathLength="1" class="leve" d="M160 206C186 214 214 214 240 206"/></svg><span class="falta">Foto: preenchimento labial</span></div>
           <h3><i>04</i>Preenchimento labial</h3>
           <p>Contorno, hidratação ou volume, na medida que combina com o seu rosto. Feito com ácido hialurônico.</p>
         </article>
-        <article class="card surge">
-          <div class="cena "><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><path d="M296 74C298 90 304 96 320 98C304 100 298 106 296 122C294 106 288 100 272 98C288 96 294 90 296 74ZM104 158C105 168 109 172 119 173C109 174 105 178 104 188C103 178 99 174 89 173C99 172 103 168 104 158Z"/><path class="leve" d="M160 120C164 112 170 108 178 107"/></svg><span class="falta">Foto: clareamento</span></div>
+        <article class="card" data-m="card">
+          <div class="cena "><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><path pathLength="1" d="M296 74C298 90 304 96 320 98C304 100 298 106 296 122C294 106 288 100 272 98C288 96 294 90 296 74ZM104 158C105 168 109 172 119 173C109 174 105 178 104 188C103 178 99 174 89 173C99 172 103 168 104 158Z"/><path pathLength="1" class="leve" d="M160 120C164 112 170 108 178 107"/></svg><span class="falta">Foto: clareamento</span></div>
           <h3><i>05</i>Clareamento</h3>
           <p>Clareia o tom dos dentes com acompanhamento profissional. Antes, uma avaliação confere se dentes e gengiva estão prontos.</p>
         </article>
-        <article class="card surge">
-          <div class="cena c2"><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><path d="M76 214C120 250 150 178 200 168C252 158 280 206 328 150"/><circle cx="312" cy="112" r="9"/><circle cx="334" cy="88" r="5"/><circle cx="92" cy="176" r="6"/></svg><span class="falta">Foto: limpeza</span></div>
+        <article class="card" data-m="card">
+          <div class="cena c2"><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><path pathLength="1" d="M76 214C120 250 150 178 200 168C252 158 280 206 328 150"/><circle pathLength="1" cx="312" cy="112" r="9"/><circle pathLength="1" cx="334" cy="88" r="5"/><circle pathLength="1" cx="92" cy="176" r="6"/></svg><span class="falta">Foto: limpeza</span></div>
           <h3><i>06</i>Limpeza</h3>
           <p>Remove a placa e o tártaro que a escova não alcança. É o cuidado que mantém a gengiva saudável.</p>
         </article>
         </div>
-        <p class="outros surge">Precisa de restauração ou de outro tratamento odontológico? <em>Também faço.</em> Começamos por uma avaliação, para ver o que o seu caso pede.</p>
-        <a class="linha surge" href="#agendar">Agendar avaliação <svg class="seta" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
+        <p class="outros" data-m="sobe">Precisa de restauração ou de outro tratamento odontológico? <em>Também faço.</em> Começamos por uma avaliação, para ver o que o seu caso pede.</p>
+        <a class="linha" data-m="sobe" href="#agendar">Agendar avaliação <svg class="seta" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
       </div>
     </section>
 
     <!-- COMO EU TRABALHO: já inclui planejamento individual, naturalidade e segurança, a pedido dela -->
-    <section class="como" id="como">
+    <section class="como" id="como" data-m="painel">
       <div class="caixa duas">
-        <div class="surge"><h2>Como eu <em>trabalho</em></h2><p class="guia">Atendimento humanizado, da primeira conversa ao retorno.</p></div>
-        <ol>
-        <li class="surge"><i>01</i><div><h3>Acolhimento</h3><p>Você conta o que incomoda e o que deseja, sem pressa. Primeiro eu escuto, depois sugiro.</p></div></li>
-        <li class="surge"><i>02</i><div><h3>Planejamento individual</h3><p>Nenhum rosto é igual. O plano nasce da sua avaliação e só inclui o que faz sentido para você.</p></div></li>
-        <li class="surge"><i>03</i><div><h3>Procedimento com segurança</h3><p>Explico cada etapa antes de começar e sigo os protocolos de segurança do início ao fim.</p></div></li>
-        <li class="surge"><i>04</i><div><h3>Resultado com naturalidade</h3><p>A ideia é você se olhar no espelho e se reconhecer. E o acompanhamento continua depois.</p></div></li>
+        <div><h2 data-m="titulo">Como eu <em>trabalho</em></h2><p class="guia" data-m="sobe">Atendimento humanizado, da primeira conversa ao retorno.</p></div>
+        <ol data-m="trilha">
+        <li data-m="passo"><i>01</i><div><h3>Acolhimento</h3><p>Você conta o que incomoda e o que deseja, sem pressa. Primeiro eu escuto, depois sugiro.</p></div></li>
+        <li data-m="passo"><i>02</i><div><h3>Planejamento individual</h3><p>Nenhum rosto é igual. O plano nasce da sua avaliação e só inclui o que faz sentido para você.</p></div></li>
+        <li data-m="passo"><i>03</i><div><h3>Procedimento com segurança</h3><p>Explico cada etapa antes de começar e sigo os protocolos de segurança do início ao fim.</p></div></li>
+        <li data-m="passo"><i>04</i><div><h3>Resultado com naturalidade</h3><p>A ideia é você se olhar no espelho e se reconhecer. E o acompanhamento continua depois.</p></div></li>
         </ol>
       </div>
     </section>
 
     <!-- RESULTADOS: só entram fotos com autorização por escrito do paciente (TCLE), com o nome e o CRO dela. -->
     <section class="casos so-rascunho" id="resultados">
-      <div class="caixa"><h2 class="surge">Alguns <em>resultados</em></h2></div>
+      <div class="caixa"><h2 data-m="titulo">Alguns <em>resultados</em></h2></div>
       <div class="trilho" tabindex="0" role="region" aria-label="Resultados, deslize para o lado">
-        <figure class="caso"><div class="par"><div class="cena "><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path d="M82 164C124 140 154 112 179 114C190 115 196 122 200 125C204 122 210 115 221 114C246 112 276 140 318 164C282 214 242 234 200 234C158 234 118 214 82 164Z"/><path d="M82 164C130 158 168 172 200 166C232 172 270 158 318 164"/><path class="leve" d="M160 206C186 214 214 214 240 206"/></svg><span class="falta">Antes</span></div><div class="cena c2"><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path d="M82 164C124 140 154 112 179 114C190 115 196 122 200 125C204 122 210 115 221 114C246 112 276 140 318 164C282 214 242 234 200 234C158 234 118 214 82 164Z"/><path d="M82 164C130 158 168 172 200 166C232 172 270 158 318 164"/><path class="leve" d="M160 206C186 214 214 214 240 206"/></svg><span class="falta">Depois</span></div></div><figcaption><strong>Preenchimento labial</strong><small>Dra. Isabelly Moschini · CRO-SP 175847</small></figcaption></figure>
-        <figure class="caso"><div class="par"><div class="cena "><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><path d="M296 74C298 90 304 96 320 98C304 100 298 106 296 122C294 106 288 100 272 98C288 96 294 90 296 74ZM104 158C105 168 109 172 119 173C109 174 105 178 104 188C103 178 99 174 89 173C99 172 103 168 104 158Z"/><path class="leve" d="M160 120C164 112 170 108 178 107"/></svg><span class="falta">Antes</span></div><div class="cena c2"><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><path d="M296 74C298 90 304 96 320 98C304 100 298 106 296 122C294 106 288 100 272 98C288 96 294 90 296 74ZM104 158C105 168 109 172 119 173C109 174 105 178 104 188C103 178 99 174 89 173C99 172 103 168 104 158Z"/><path class="leve" d="M160 120C164 112 170 108 178 107"/></svg><span class="falta">Depois</span></div></div><figcaption><strong>Clareamento</strong><small>Dra. Isabelly Moschini · CRO-SP 175847</small></figcaption></figure>
-        <figure class="caso"><div class="par"><div class="cena "><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path d="M238 44C200 42 170 64 163 98C160 115 155 126 147 140C139 154 129 163 126 170C125 177 134 179 142 181C140 187 133 191 131 196C131 202 139 203 144 204C137 208 133 213 136 219C139 224 143 226 142 232C140 244 149 257 166 256C190 254 210 240 224 222C226 250 224 274 214 300"/><path d="M186 60C214 92 262 86 266 138C268 168 256 182 262 210C268 238 292 254 286 300"/><path d="M238 44C286 40 322 76 318 128C315 164 296 182 302 214C308 244 330 262 326 300"/><path d="M168 134C176 128 188 128 196 134M172 146C180 141 188 142 193 147"/></svg><span class="falta">Antes</span></div><div class="cena c2"><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path d="M238 44C200 42 170 64 163 98C160 115 155 126 147 140C139 154 129 163 126 170C125 177 134 179 142 181C140 187 133 191 131 196C131 202 139 203 144 204C137 208 133 213 136 219C139 224 143 226 142 232C140 244 149 257 166 256C190 254 210 240 224 222C226 250 224 274 214 300"/><path d="M186 60C214 92 262 86 266 138C268 168 256 182 262 210C268 238 292 254 286 300"/><path d="M238 44C286 40 322 76 318 128C315 164 296 182 302 214C308 244 330 262 326 300"/><path d="M168 134C176 128 188 128 196 134M172 146C180 141 188 142 193 147"/></svg><span class="falta">Depois</span></div></div><figcaption><strong>Full face</strong><small>Dra. Isabelly Moschini · CRO-SP 175847</small></figcaption></figure>
+        <figure class="caso" data-m="caso"><div class="par"><div class="cena "><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M82 164C124 140 154 112 179 114C190 115 196 122 200 125C204 122 210 115 221 114C246 112 276 140 318 164C282 214 242 234 200 234C158 234 118 214 82 164Z"/><path pathLength="1" d="M82 164C130 158 168 172 200 166C232 172 270 158 318 164"/><path pathLength="1" class="leve" d="M160 206C186 214 214 214 240 206"/></svg><span class="falta">Antes</span></div><div class="cena c2"><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M82 164C124 140 154 112 179 114C190 115 196 122 200 125C204 122 210 115 221 114C246 112 276 140 318 164C282 214 242 234 200 234C158 234 118 214 82 164Z"/><path pathLength="1" d="M82 164C130 158 168 172 200 166C232 172 270 158 318 164"/><path pathLength="1" class="leve" d="M160 206C186 214 214 214 240 206"/></svg><span class="falta">Depois</span></div></div><figcaption><strong>Preenchimento labial</strong><small>Dra. Isabelly Moschini · CRO-SP 175847</small></figcaption></figure>
+        <figure class="caso" data-m="caso"><div class="par"><div class="cena "><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><path pathLength="1" d="M296 74C298 90 304 96 320 98C304 100 298 106 296 122C294 106 288 100 272 98C288 96 294 90 296 74ZM104 158C105 168 109 172 119 173C109 174 105 178 104 188C103 178 99 174 89 173C99 172 103 168 104 158Z"/><path pathLength="1" class="leve" d="M160 120C164 112 170 108 178 107"/></svg><span class="falta">Antes</span></div><div class="cena c2"><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M150 92C170 78 186 91 200 93C214 91 230 78 250 92C278 112 262 160 253 186C246 208 246 250 230 250C214 250 217 206 200 206C183 206 186 250 170 250C154 250 154 208 147 186C138 160 122 112 150 92Z"/><path pathLength="1" d="M296 74C298 90 304 96 320 98C304 100 298 106 296 122C294 106 288 100 272 98C288 96 294 90 296 74ZM104 158C105 168 109 172 119 173C109 174 105 178 104 188C103 178 99 174 89 173C99 172 103 168 104 158Z"/><path pathLength="1" class="leve" d="M160 120C164 112 170 108 178 107"/></svg><span class="falta">Depois</span></div></div><figcaption><strong>Clareamento</strong><small>Dra. Isabelly Moschini · CRO-SP 175847</small></figcaption></figure>
+        <figure class="caso" data-m="caso"><div class="par"><div class="cena "><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M238 44C200 42 170 64 163 98C160 115 155 126 147 140C139 154 129 163 126 170C125 177 134 179 142 181C140 187 133 191 131 196C131 202 139 203 144 204C137 208 133 213 136 219C139 224 143 226 142 232C140 244 149 257 166 256C190 254 210 240 224 222C226 250 224 274 214 300"/><path pathLength="1" d="M186 60C214 92 262 86 266 138C268 168 256 182 262 210C268 238 292 254 286 300"/><path pathLength="1" d="M238 44C286 40 322 76 318 128C315 164 296 182 302 214C308 244 330 262 326 300"/><path pathLength="1" d="M168 134C176 128 188 128 196 134M172 146C180 141 188 142 193 147"/></svg><span class="falta">Antes</span></div><div class="cena c2"><svg width="400" height="320" viewBox="0 0 400 320" aria-hidden="true"><path pathLength="1" d="M238 44C200 42 170 64 163 98C160 115 155 126 147 140C139 154 129 163 126 170C125 177 134 179 142 181C140 187 133 191 131 196C131 202 139 203 144 204C137 208 133 213 136 219C139 224 143 226 142 232C140 244 149 257 166 256C190 254 210 240 224 222C226 250 224 274 214 300"/><path pathLength="1" d="M186 60C214 92 262 86 266 138C268 168 256 182 262 210C268 238 292 254 286 300"/><path pathLength="1" d="M238 44C286 40 322 76 318 128C315 164 296 182 302 214C308 244 330 262 326 300"/><path pathLength="1" d="M168 134C176 128 188 128 196 134M172 146C180 141 188 142 193 147"/></svg><span class="falta">Depois</span></div></div><figcaption><strong>Full face</strong><small>Dra. Isabelly Moschini · CRO-SP 175847</small></figcaption></figure>
       </div>
-      <p class="caixa miudo">Imagens publicadas com autorização dos pacientes. Cada caso é único e os resultados variam.</p>
+      <p class="caixa miudo" data-m="sobe">Imagens publicadas com autorização dos pacientes. Cada caso é único e os resultados variam.</p>
     </section>
 
-    <!-- COMENTÁRIOS: trechos literais das avaliações do Google, com o nome como aparece lá (decisão do André).
-         Atualizar a nota e a quantidade quando mudarem. -->
+    <!-- COMENTÁRIOS: trechos literais das avaliações do Google, com o nome como aparece lá.
+         Passam sozinhos e também com o dedo. Para incluir outro, copiar um <blockquote>; o resto se ajusta.
+         A quantidade de avaliações não aparece, de propósito. -->
     <section class="vozes" id="comentarios">
-      <div class="caixa">
-        <h2 class="surge">O que <em>dizem de mim</em></h2>
-        <a class="nota surge" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Dra.%20Isabelly%20Moschini&amp;query_place_id=ChIJt_qA37SYsgYRRdWT0hMVl2M"><b>5,0</b><span><span class="estrelas" aria-hidden="true">★★★★★</span><small>4 avaliações no Google</small></span></a>
-        <div class="falas">
-          <blockquote class="surge"><p>“Ela é super atenciosa, sempre disponível para responder dúvidas.”</p><footer>Talita Guedes · Avaliação no Google</footer></blockquote>
-          <blockquote class="surge"><p>“Excelente profissional, gostei do atendimento e do serviço, muito atenciosa”</p><footer>Mayara Alves · Avaliação no Google</footer></blockquote>
+      <div class="caixa"><h2 data-m="titulo">O que <em>dizem de mim</em></h2></div>
+      <div class="roda" data-m="roda" role="region" aria-roledescription="carrossel" aria-label="Comentários de pacientes">
+        <div class="falas" tabindex="0">
+          <blockquote><div><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span><p>“Ficou muito natural, preservou as características do meu rosto”</p><footer>Talita Guedes</footer></div></blockquote>
+          <blockquote><div><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span><p>“Excelente profissional, gostei do atendimento e do serviço, muito atenciosa”</p><footer>Mayara Alves</footer></div></blockquote>
+          <blockquote><div><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span><p>“Adoro meus dentes branquinhos e ela tem a mão suuuper levinha!”</p><footer>André Asaoka</footer></div></blockquote>
+          <blockquote><div><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span><p>“Amei o preenchimento. Profissional incrível e atenciosa!”</p><footer>Gabrielly Moschini</footer></div></blockquote>
         </div>
-        <a class="linha surge" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Dra.%20Isabelly%20Moschini&amp;query_place_id=ChIJt_qA37SYsgYRRdWT0hMVl2M">Ler todas no Google <svg class="seta" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
+        <div class="comando">
+          <button type="button" class="volta" aria-label="Comentário anterior"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M10.5 6.5 5 12l5.5 5.5"/></svg></button>
+          <span class="tempo" aria-hidden="true"><i></i></span>
+          <button type="button" class="vai" aria-label="Próximo comentário"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></button>
+        </div>
       </div>
+      <p class="fonte" data-m="sobe"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Dra.%20Isabelly%20Moschini&amp;query_place_id=ChIJt_qA37SYsgYRRdWT0hMVl2M">Leia estes comentários no Google</a></p>
     </section>
 
     <section class="agenda" id="agendar">
-      <div class="caixa surge">
-        <p class="etiqueta">Agende sua consulta</p>
-        <h2>Onde fica melhor <em>para você?</em></h2>
-        <p class="guia">A primeira conversa é para entender o que você procura.</p>
+      <div class="caixa">
+        <p class="etiqueta" data-m="sobe">Agende sua consulta</p>
+        <h2 class="lados" data-m="lados"><span>Onde fica melhor</span> <em>para você?</em></h2>
+        <p class="guia" data-m="sobe">A primeira conversa é para entender o que você procura.</p>
         <!-- Para mudar a mensagem do WhatsApp, edite o texto depois de "text=". -->
         <div class="botoes">
-          <a class="botao" target="_blank" rel="noopener" href="https://wa.me/5511946403090?text=Ol%C3%A1%2C%20Dra.%20Isabelly%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20em%20Alphaville."><svg class="icone" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z"/><path d="M9 9.2c.3 2.2 2.6 4.6 5.8 5.8l1.3-1.4-2.2-1.1-.9.7a5 5 0 0 1-2.2-2.2l.7-.9L10.4 8Z"/></svg><span><strong>Alphaville</strong><small>Agende pelo WhatsApp</small></span><svg class="seta" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
-          <a class="botao" target="_blank" rel="noopener" href="https://wa.me/5511946403090?text=Ol%C3%A1%2C%20Dra.%20Isabelly%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20no%20Tatuap%C3%A9."><svg class="icone" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z"/><path d="M9 9.2c.3 2.2 2.6 4.6 5.8 5.8l1.3-1.4-2.2-1.1-.9.7a5 5 0 0 1-2.2-2.2l.7-.9L10.4 8Z"/></svg><span><strong>Tatuapé</strong><small>Agende pelo WhatsApp</small></span><svg class="seta" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
-          <a class="botao" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Dra.%20Isabelly%20Moschini&amp;query_place_id=ChIJt_qA37SYsgYRRdWT0hMVl2M"><svg class="icone" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.8-6-6.8-11.2a6.8 6.8 0 0 1 13.6 0C18.8 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.4"/></svg><span><strong>Perfil no Google</strong><small>Avaliações e horários</small></span><svg class="seta" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
-          <a class="botao" target="_blank" rel="noopener" href="https://www.instagram.com/dra.isamoschini/"><svg class="icone" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="4.6"/><circle cx="12" cy="12" r="3.8"/><path d="M16.7 7.3h.01"/></svg><span><strong>Instagram</strong><small>@dra.isamoschini</small></span><svg class="seta" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
+          <a class="botao" data-m="botao" target="_blank" rel="noopener" href="https://wa.me/5511946403090?text=Ol%C3%A1%2C%20Dra.%20Isabelly%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20em%20Alphaville."><svg class="icone" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z"/><path d="M9 9.2c.3 2.2 2.6 4.6 5.8 5.8l1.3-1.4-2.2-1.1-.9.7a5 5 0 0 1-2.2-2.2l.7-.9L10.4 8Z"/></svg><span><strong>Alphaville</strong><small>Agende pelo WhatsApp</small></span><svg class="seta" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
+          <a class="botao" data-m="botao" target="_blank" rel="noopener" href="https://wa.me/5511946403090?text=Ol%C3%A1%2C%20Dra.%20Isabelly%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20no%20Tatuap%C3%A9."><svg class="icone" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z"/><path d="M9 9.2c.3 2.2 2.6 4.6 5.8 5.8l1.3-1.4-2.2-1.1-.9.7a5 5 0 0 1-2.2-2.2l.7-.9L10.4 8Z"/></svg><span><strong>Tatuapé</strong><small>Agende pelo WhatsApp</small></span><svg class="seta" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
+          <a class="botao" data-m="botao" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Dra.%20Isabelly%20Moschini&amp;query_place_id=ChIJt_qA37SYsgYRRdWT0hMVl2M"><svg class="icone" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.8-6-6.8-11.2a6.8 6.8 0 0 1 13.6 0C18.8 15 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.4"/></svg><span><strong>Perfil no Google</strong><small>Avaliações e horários</small></span><svg class="seta" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
+          <a class="botao" data-m="botao" target="_blank" rel="noopener" href="https://www.instagram.com/dra.isamoschini/"><svg class="icone" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="4.6"/><circle cx="12" cy="12" r="3.8"/><path d="M16.7 7.3h.01"/></svg><span><strong>Instagram</strong><small>@dra.isamoschini</small></span><svg class="seta" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="fim">
-    <svg class="marca" width="70" height="57" aria-hidden="true"><use href="#m"/></svg>
+    <svg class="marca" data-m="marca" width="70" height="57" aria-hidden="true"><use href="#m"/></svg>
     <p class="assina">Dra. <em>Isabelly Moschini</em></p>
     <p class="etiqueta">Cirurgiã-dentista<i> · </i>CRO-SP 175847</p>
   </footer>
@@ -186,23 +197,126 @@
     abertura.addEventListener('click', pular);
     try { if (sessionStorage.abertura || location.hash) requestAnimationFrame(pular); sessionStorage.abertura = 1; } catch (e) {}
 
-    // Rolagem sempre livre (nada trava nem pula): só o nome, a frase e o topo reagem.
-    const topo = document.querySelector('.topo'), capa = document.querySelector('.capa'), frase = document.querySelector('.frase');
-    const lim = v => Math.min(1, Math.max(0, v));
-    let pedido = 0;
-    const rolar = () => {
-      pedido = 0;
-      topo.classList.toggle('cheio', scrollY > capa.offsetHeight - 90);
-      if (calmo) return;
-      raiz.style.setProperty('--s', lim(scrollY / innerHeight).toFixed(4));
-      raiz.style.setProperty('--p', lim((innerHeight * .88 - frase.getBoundingClientRect().top) / (innerHeight * .5)).toFixed(4));
-    };
-    const pede = () => { if (!pedido) pedido = requestAnimationFrame(rolar); };
-    addEventListener('scroll', pede, { passive: true }); addEventListener('resize', pede); rolar();
+    // Títulos: cada palavra vira uma peça, para surgirem uma a uma.
+    document.querySelectorAll('[data-m=titulo]').forEach(el => {
+      let i = 0;
+      const partir = no => [...no.childNodes].forEach(f => {
+        if (f.nodeType !== 3) return partir(f);
+        const pedaco = document.createDocumentFragment();
+        f.data.split(/(\s+)/).forEach(t => {
+          if (!t.trim()) return pedaco.append(t);
+          const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i++); s.textContent = t; pedaco.append(s);
+        });
+        f.replaceWith(pedaco);
+      });
+      partir(el);
+    });
 
-    // Cada bloco aparece com suavidade ao entrar na tela.
-    const olha = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); olha.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.surge').forEach(e => olha.observe(e));
+    // Animações de rolagem. A rolagem continua livre: nada trava nem pula.
+    // Cada bloco com data-m recebe dois números: --e (entrada, de 0 a 1) e --x (saída, de 0 a 1).
+    // O desenho de cada movimento fica no CSS. Aqui só se diz em que altura da tela a entrada começa e termina
+    // (1 = pé da tela, 0 = topo).
+    const FAIXA = { retrato: [1, .42], cinema: [1, .3], frase: [.88, .38], card: [.98, .5], painel: [1, .4], passo: [.92, .62], caso: [1, .5], lados: [1, .6], marca: [1, .7], roda: [1, .62] };
+    const topo = document.querySelector('.topo'), capa = document.querySelector('.capa'), barra = document.querySelector('.barra i'), desce = document.querySelector('.desce');
+    const lim = v => Math.min(1, Math.max(0, v)), pecas = [...document.querySelectorAll('[data-m]')].map(el => ({ el, tipo: el.dataset.m, e: -1, x: -1 }));
+    let tela = 0, fim = 1, altCapa = 0, y = scrollY, quadroR = 0, ultS = -1;
+    const altura = el => { let v = 0; for (; el; el = el.offsetParent) v += el.offsetTop; return v; };
+    const medir = () => {
+      tela = innerHeight; fim = Math.max(1, raiz.scrollHeight - tela); altCapa = capa.offsetHeight;
+      pecas.forEach(p => {
+        const base = p.el.offsetParent !== undefined ? p.el : p.el.parentElement, r = base === p.el ? null : p.el.getBoundingClientRect();
+        const t = r ? r.top + scrollY : altura(p.el), alt = r ? r.height : p.el.offsetHeight, [de, ate] = FAIXA[p.tipo] || [.97, .7];
+        // peças lado a lado entram uma depois da outra
+        const atraso = Math.min(.16, Math.max(0, (r ? 0 : p.el.offsetLeft) / innerWidth) * .22) * (innerWidth > 639 ? tela : 0);
+        p.ini = t - tela * de + atraso; p.fim = t - tela * ate + atraso;
+        if (p.tipo === 'trilha') { p.ini = t - tela * .72; p.fim = t + alt - tela * .6; }
+        // o fim da página não sobe mais: garante que tudo ali termine de entrar
+        if (p.fim > fim - 8) { const d = p.fim - p.ini; p.fim = fim - 8; p.ini = Math.min(p.ini, p.fim - d * .6); }
+        p.sai = t + alt - tela * .3; p.saiu = t + alt - tela * .07;
+      });
+    };
+    let antes = 0;
+    const pintar = agora => {
+      quadroR = 0;
+      const falta = scrollY - y, passou = Math.min(200, Math.max(8, (agora || 0) - antes)); antes = agora || 0;
+      y = calmo || Math.abs(falta) < .5 || Math.abs(falta) > tela * 1.5 ? scrollY : y + falta * (1 - Math.exp(-passou / 65)); // leve inércia, igual em qualquer aparelho: tira os degraus da roda do mouse
+      barra.style.transform = 'scaleX(' + lim(scrollY / fim).toFixed(4) + ')';
+      topo.classList.toggle('cheio', scrollY > altCapa - 90);
+      if (calmo) return;
+      const s = lim(y / tela);
+      if (s !== ultS) { ultS = s; capa.style.setProperty('--s', s.toFixed(4)); desce.style.setProperty('--s', s.toFixed(4)); }
+      pecas.forEach(p => {
+        const e = lim((y - p.ini) / (p.fim - p.ini)), x = p.tipo === 'painel' || p.tipo === 'trilha' ? 0 : lim((y - p.sai) / (p.saiu - p.sai));
+        if (e !== p.e) { p.e = e; p.el.style.setProperty('--e', e.toFixed(4)); }
+        if (x !== p.x) { p.x = x; p.el.style.setProperty('--x', x.toFixed(4)); }
+      });
+      if (y !== scrollY) pede();
+    };
+    const pede = () => { if (!quadroR) quadroR = requestAnimationFrame(pintar); };
+    const refaz = () => { medir(); pede(); };
+    addEventListener('scroll', pede, { passive: true }); addEventListener('resize', refaz);
+    new ResizeObserver(refaz).observe(document.body); if (document.fonts) document.fonts.ready.then(refaz);
+    medir(); pintar();
+
+    // Vídeo: só roda enquanto está na tela. Sem som, para o celular deixar começar sozinho.
+    {
+      const filme = document.querySelector('.video video'), botao = document.querySelector('.pausa');
+      let parado = calmo;
+      const estado = () => { botao.classList.toggle('parado', filme.paused); botao.setAttribute('aria-label', filme.paused ? 'Reproduzir o vídeo' : 'Pausar o vídeo'); };
+      const tocar = () => { filme.muted = true; const r = filme.play(); if (r) r.catch(estado); };
+      ['play', 'pause'].forEach(k => filme.addEventListener(k, estado));
+      const alterna = () => { parado = !filme.paused; parado ? filme.pause() : tocar(); };
+      botao.onclick = alterna; filme.onclick = alterna;
+      new IntersectionObserver(l => { l[0].isIntersecting && !parado ? tocar() : filme.pause(); }, { threshold: .15 }).observe(filme);
+      estado();
+    }
+
+    // Comentários: passam sozinhos, param quando alguém toca e dão a volta sem emenda (há uma cópia em cada ponta).
+    {
+      const roda = document.querySelector('.roda'), pista = roda.querySelector('.falas'), fio = roda.querySelector('.tempo i');
+      const reais = [...pista.children], n = reais.length, TEMPO = 6500;
+      const copia = el => { const k = el.cloneNode(true); k.setAttribute('aria-hidden', 'true'); return k; };
+      pista.prepend(copia(reais[n - 1])); pista.append(copia(reais[0]));
+      const todos = [...pista.children];
+      let em = 1, larg = 1, espera = 0, relogio = null, visivel = false, preso = false, foco = false;
+      const saltar = i => { em = i; pista.style.scrollSnapType = 'none'; pista.scrollTo({ left: i * larg, behavior: 'instant' }); pista.style.scrollSnapType = ''; esmaecer(); };
+      const ir = i => { em = i; pista.scrollTo({ left: i * larg, behavior: calmo ? 'instant' : 'smooth' }); };
+      const esmaecer = () => { const p = pista.scrollLeft / larg; todos.forEach((el, i) => el.style.setProperty('--d', Math.max(-1, Math.min(1, i - p)).toFixed(3))); };
+      const contar = () => {
+        if (relogio) { relogio.onfinish = null; relogio.cancel(); relogio = null; }
+        if (calmo || !visivel || preso || foco) return;
+        relogio = fio.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: TEMPO, fill: 'forwards' });
+        relogio.onfinish = () => ir(em + 1);
+      };
+      const assentou = () => {
+        if (preso) return;
+        em = Math.round(pista.scrollLeft / larg);
+        if (em < 1) saltar(n); else if (em > n) saltar(1);
+        contar();
+      };
+      pista.addEventListener('scroll', () => { esmaecer(); clearTimeout(espera); espera = setTimeout(assentou, 160); }, { passive: true });
+      const ajustar = () => { larg = pista.clientWidth || 1; saltar(Math.min(n, Math.max(1, em))); };
+      new ResizeObserver(ajustar).observe(pista);
+      roda.querySelector('.vai').onclick = () => ir(Math.min(n + 1, em + 1));
+      roda.querySelector('.volta').onclick = () => ir(Math.max(0, em - 1));
+      // No celular o dedo já arrasta; no computador, o mouse também puxa.
+      let x0 = 0, s0 = 0;
+      pista.addEventListener('touchstart', () => { preso = true; contar(); }, { passive: true });
+      ['touchend', 'touchcancel'].forEach(k => pista.addEventListener(k, () => { preso = false; clearTimeout(espera); espera = setTimeout(assentou, 160); }));
+      pista.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; preso = true; contar(); x0 = e.clientX; s0 = pista.scrollLeft; pista.setPointerCapture(e.pointerId); pista.classList.add('puxa'); });
+      pista.addEventListener('pointermove', e => { if (pista.classList.contains('puxa')) pista.scrollLeft = s0 - (e.clientX - x0); });
+      ['pointerup', 'pointercancel'].forEach(k => pista.addEventListener(k, e => {
+        if (!pista.classList.contains('puxa')) return;
+        pista.classList.remove('puxa'); preso = false;
+        const d = e.clientX - x0, i = Math.round(s0 / larg);
+        ir(Math.abs(d) > 50 ? i - Math.sign(d) : i); clearTimeout(espera); espera = setTimeout(assentou, 700);
+      }));
+      pista.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); ir(Math.min(n + 1, Math.max(0, em + (e.key === 'ArrowRight' ? 1 : -1)))); } });
+      roda.addEventListener('focusin', e => { foco = e.target.matches(':focus-visible'); contar(); });
+      roda.addEventListener('focusout', () => { foco = false; contar(); });
+      new IntersectionObserver(l => { visivel = l[0].isIntersecting; contar(); }, { threshold: .4 }).observe(roda);
+      ajustar();
+    }
 
     // Reflexo dourado: no Android acompanha a inclinação do celular; no iPhone isso abriria um aviso, então lá passa sozinho.
     if (!calmo) {
