@@ -8,7 +8,7 @@
   --ouro: #A8834A; --ouro-claro: #DDC08A; --verde: #3E4C3E;
   --suave: cubic-bezier(.22, .8, .24, 1);
   --titulo: 'Cormorant Garamond', Georgia, serif;
-  --s: 0; --e: 1; --x: 0; /* rolagem: capa, entrada e saída de cada bloco (ver o script) */
+  --s: 0; /* rolagem na capa, para navegadores sem animação ligada à rolagem */
   font-family: 'Jost', 'Segoe UI', system-ui, sans-serif; color: var(--cafe); -webkit-font-smoothing: antialiased;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -89,10 +89,13 @@ h1 > span > span { display: inline-block; padding: .06em .06em .16em 0; margin-b
 @keyframes onda { from { transform: scale(1); opacity: .9; } 70%, to { transform: scale(1.75); opacity: 0; } }
 
 /* Sobre */
-.sobre { position: relative; padding: 64px 0 84px; background: var(--papel); animation: reflexo 7.5s 4.4s linear infinite; }
-.sensor .sobre { animation: none; }
+.sobre { position: relative; padding: 64px 0 84px; background: var(--papel); }
+.sobre > .caixa { position: relative; }
+.curva { animation: reflexo 7.5s 4.4s linear infinite; }
+.sensor .curva { animation: none; }
 .duas { display: grid; gap: 38px; }
-.retrato { width: 78%; overflow: hidden; border-radius: 48% 52% 50% 50% / 38% 34% 66% 62%; }
+.quadro { position: relative; width: 78%; }
+.retrato { overflow: hidden; border-radius: 48% 52% 50% 50% / 38% 34% 66% 62%; }
 .retrato img { display: block; width: 100%; height: auto; }
 .sobre h2 { margin: 14px 0 18px; }
 .sobre p:not(.etiqueta) { font-size: 17px; font-weight: 300; line-height: 1.65; color: var(--marrom-2); }
@@ -100,6 +103,12 @@ dl { margin-top: 28px; }
 dl div { position: relative; display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: 12px; padding: 13px 0; }
 dt { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #8A6632; }
 dd { font-size: 16px; }
+
+/* Ondas de cor do "Muito prazer": as mesmas da página de links, mais calmas */
+.sobre .fundo::before { content: ''; position: absolute; z-index: 1; inset: auto 0 0; height: 150px; background: linear-gradient(rgba(245,236,224,0), var(--papel)); }
+.sobre .fundo .o1 { left: 24vw; top: -8vw; opacity: .7; animation-duration: 11s; }
+.sobre .fundo .o2 { left: -58vw; top: 48vw; opacity: .55; animation-duration: 13s; }
+.sobre .fundo .o3 { left: 22vw; top: 112vw; opacity: .5; animation-duration: 12s; }
 
 /* Vídeo */
 .filme { padding: 0 24px 24px; background: var(--papel); }
@@ -112,7 +121,8 @@ dd { font-size: 16px; }
 
 /* Frase */
 .claro { position: relative; padding: 120px 24px 130px; background: var(--papel); }
-.fundo { position: absolute; inset: 0; overflow: hidden; pointer-events: none; -webkit-mask: linear-gradient(transparent, #000 110px); mask: linear-gradient(transparent, #000 110px); }
+.fundo { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.fundo::after { content: ''; position: absolute; inset: 0 0 auto; height: 130px; background: linear-gradient(var(--papel), rgba(245,236,224,0)); }
 .fundo b { position: absolute; width: 120vw; aspect-ratio: 1; background: center / 100% no-repeat; will-change: transform; animation: 8s cubic-bezier(.38, .06, .62, .94) infinite alternate; }
 .fundo .o1 { left: -50vw; top: -30vw; background-image: url('../img/onda-dourada.png'); opacity: .55; animation-name: flui-1; }
 .fundo .o2 { left: 30vw; top: 0; background-image: url('../img/onda-oliva.png'); opacity: .42; animation-name: flui-2; animation-duration: 9.6s; }
@@ -123,7 +133,6 @@ dd { font-size: 16px; }
 @keyframes flui-3 { from { transform: translate(-6%, 12%) rotate(-20deg); } to { transform: translate(34%, -18%) rotate(20deg) scale(1.14); } }
 @keyframes flui-4 { from { transform: translate(-22%, 16%) rotate(24deg) scale(.95); } to { transform: translate(26%, -22%) rotate(-20deg) scale(1.1); } }
 .frase { position: relative; max-width: 432px; margin: 0 auto; font-size: min(13.6vw, 62px); line-height: 1; }
-.p { opacity: calc(.14 + .86 * clamp(0, var(--e) * 8.5 - var(--i), 1)); }
 .p.ouro { font-style: italic; color: #96703A; }
 
 /* Procedimentos */
@@ -217,55 +226,109 @@ a.botao:active { transform: scale(.985); }
 
 /* Barra de progresso: cresce até o fim da página */
 .barra { position: fixed; z-index: 12; left: 0; right: 0; top: 0; height: 3px; background: rgba(168,131,74,.2); pointer-events: none; }
-.barra i { display: block; height: 100%; background: linear-gradient(90deg, #96703A, var(--ouro-claro)); transform: scaleX(0); transform-origin: 0 0; }
+.barra i { display: block; will-change: transform; height: 100%; background: linear-gradient(90deg, #96703A, var(--ouro-claro)); transform: scaleX(0); transform-origin: 0 0; }
 
-/* Movimentos de rolagem. --e vai de 0 a 1 na entrada; --x, de 0 a 1 na saída. Um movimento por seção. */
-.texto { opacity: calc(1 - max(0, var(--s) - .3) * 2.2); }
-/* textos de apoio: sobem e somem */
-[data-m=sobe] { opacity: calc(var(--e) * (1 - var(--x))); translate: 0 calc((1 - var(--e)) * 26px - var(--x) * 14px); }
+/* Movimentos de rolagem. O script põe .on quando a peça chega e .passou quando sai por cima; ao subir, desfaz.
+   Só transform e opacity: a placa de vídeo faz sozinha e a rolagem não engasga. Um movimento por seção. */
+.js [data-m] { --t: 1s; }
+.js [data-m=sobe], .js .botao, .js [data-m=roda], .js [data-m=passo], .js [data-m=caso], .js .video { opacity: 0; transition: opacity var(--t) ease-out var(--a, 0s), transform var(--t) var(--suave) var(--a, 0s), translate var(--t) var(--suave) var(--a, 0s), background-color .3s; }
+.js [data-m].on { opacity: 1; transform: none; translate: none; }
+.js [data-m].passou { opacity: 0; --t: .6s; --a: 0s; }
+/* textos de apoio: sobem */
+.js [data-m=sobe] { translate: 0 28px; }
+.js [data-m=sobe].passou { translate: 0 -14px; }
 /* títulos: palavra por palavra, de trás de uma linha invisível */
-.w { --w: clamp(0, var(--e) * 1.9 - var(--i) * .28, 1); display: inline-block; clip-path: inset(-20% -15% calc((1 - var(--w)) * 125% - 25%) -15%); transform: translateY(calc((1 - var(--w)) * .75em - var(--x) * .3em)); opacity: calc(1 - var(--x)); }
-/* retrato: endireita e aproxima, como quem se vira */
-.retrato { opacity: calc(min(1, var(--e) * 2.4) * (1 - var(--x))); transform: rotate(calc((1 - var(--e)) * -9deg)) scale(calc(.8 + .2 * var(--e))); }
-.retrato img { transform: rotate(calc((1 - var(--e)) * 9deg)) scale(calc(1.35 - .3 * var(--e) + .08 * var(--x))); }
+.w { display: inline-block; clip-path: inset(-.25em -.2em -.24em); }
+.w > span { display: inline-block; }
+.js [data-m=titulo] { transition: opacity .6s ease-out; }
+.js .w > span { transform: translateY(135%); transition: transform var(--tw, 1.05s) var(--suave) calc(var(--i) * var(--dw, .08s)); }
+.js .on .w > span { transform: none; }
+/* retrato: endireita e aproxima, como quem se vira; o aro gira ao contrário */
+.js .quadro { transition: opacity .7s ease-out; }
+.js .retrato { opacity: 0; transform: rotate(-7deg) scale(.88); transition: opacity .8s ease-out, transform 1.4s var(--suave); }
+.retrato img { transform: scale(1.05); }
+.js .retrato img { transform: rotate(7deg) scale(1.3); transition: transform 1.6s var(--suave); }
+.js .on .retrato { opacity: 1; transform: none; }
+.js .on .retrato img { transform: scale(1.05); }
+.aro { position: absolute; inset: -13px -15px -12px -9px; border: 1px solid rgba(168,131,74,.75); border-radius: 52% 48% 46% 54% / 42% 38% 62% 58%; transform: rotate(7deg); }
+.js .aro { opacity: 0; transform: rotate(-38deg) scale(.94); transition: opacity 1s .3s ease-out, transform 2s .15s var(--suave); }
+.js .on .aro { opacity: 1; transform: rotate(7deg); }
 /* ficha: o fio se estende da esquerda para a direita */
-[data-m=linha] { opacity: calc(1 - var(--x)); }
-[data-m=linha]::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(150,112,58,.5); transform: scaleX(var(--e)); transform-origin: 0 0; }
-[data-m=linha] > * { opacity: clamp(0, var(--e) * 2 - .8, 1); }
-/* vídeo: abre como cortina de cinema */
-.video { clip-path: inset(calc((1 - var(--e)) * 16%) calc((1 - var(--e)) * 20%) round 26px); opacity: calc(1 - var(--x) * .8); }
-.video > video { scale: calc(1.25 - .25 * var(--e)); }
-.pausa { opacity: clamp(0, var(--e) * 3 - 2, 1); }
-/* frase: acende por palavra e se dissolve ao subir */
-.frase { opacity: calc(1 - var(--x)); letter-spacing: calc(-.015em + var(--x) * .05em); }
-/* procedimentos: a cena se descobre, cada vez de um lado, e o desenho se traça */
-.card { --c: clamp(0, var(--e) * 1.7, 1); --t: clamp(0, var(--e) * 2.2 - 1.1, 1); }
-.card .cena { clip-path: inset(0 calc((1 - var(--c)) * 100%) 0 0); opacity: calc(1 - var(--x)); }
-.card:nth-child(even) .cena { clip-path: inset(0 0 0 calc((1 - var(--c)) * 100%)); }
-.card:nth-child(3n) .cena { clip-path: inset(calc((1 - var(--c)) * 100%) 0 0 0); }
-.cena svg * { stroke-dasharray: 1.02; stroke-dashoffset: calc(1.02 * (1 - clamp(0, var(--e) * 1.5 - .5, 1))); }
-.card h3, .card p { opacity: calc(var(--t) * (1 - var(--x))); transform: translateY(calc((1 - var(--t)) * 18px)); }
-/* como eu trabalho: o painel se abre, o fio desce e cada passo acende */
-.como::before { content: ''; position: absolute; inset: 0; background: var(--verde); clip-path: inset(0 calc((1 - var(--e)) * 7%) 0 round calc((1 - var(--e)) * 60px) calc((1 - var(--e)) * 60px) 0 0); }
+[data-m=linha]::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(150,112,58,.5); transform-origin: 0 0; }
+.js [data-m=linha] { transition: opacity .5s ease-out; }
+.js [data-m=linha]::before { transform: scaleX(0); transition: transform 1.3s var(--suave); }
+.js [data-m=linha] > * { opacity: 0; transition: opacity .9s .3s ease-out; }
+.js [data-m=linha].on::before { transform: none; } .js [data-m=linha].on > * { opacity: 1; }
+/* vídeo: abre e assenta, como a luz do cinema acendendo */
+.js .video { --t: 1.4s; transform: scale(.84); }
+.js .video > video { transform: scale(1.22); transition: transform 1.7s var(--suave); }
+.js .video.on > video { transform: none; }
+/* frase: acende por palavra */
+.js .frase { transition: opacity .6s ease-out; }
+.js .p { opacity: .12; transition: opacity .9s calc(var(--i) * .17s) ease-out; }
+.js .on .p { opacity: 1; }
+/* procedimentos: um véu da cor da página desliza, cada vez para um lado, e o desenho se traça */
+.js .card { transition: opacity .6s ease-out; }
+.js .card:not(.on) .cena { opacity: 0; }
+.js .card .cena::after { content: ''; position: absolute; inset: -1px; background: #EBDFD0; transition: transform 1.25s cubic-bezier(.6, .05, .2, 1) .05s; }
+.js .card.on .cena::after { transform: translateX(101%); }
+.js .card:nth-child(even).on .cena::after { transform: translateX(-101%); }
+.js .card:nth-child(3n).on .cena::after { transform: translateY(-101%); }
+.cena svg * { stroke-dasharray: 1.02; }
+.js .cena svg * { stroke-dashoffset: 1.02; transition: stroke-dashoffset 1.7s .5s cubic-bezier(.4, .1, .3, 1); }
+.js .on .cena svg * { stroke-dashoffset: 0; }
+.js .card h3, .js .card p { opacity: 0; transform: translateY(20px); transition: opacity .9s .35s ease-out, transform 1s .35s var(--suave); }
+.js .card p { transition-delay: .48s; }
+.js .card.on h3, .js .card.on p { opacity: 1; transform: none; }
+/* como eu trabalho: o painel se alarga, o fio desce passo a passo e cada passo desliza */
+.como::before { content: ''; position: absolute; inset: 0; background: var(--verde); border-radius: 34px 34px 0 0; }
+.js .como::before { transform: scaleX(.9); transition: transform 1.3s var(--suave); }
+.js .como.on::before { transform: none; }
 .como > * { position: relative; }
 ol::before, ol::after { content: ''; position: absolute; left: 0; top: 26px; bottom: 26px; width: 1px; background: rgba(221,192,138,.24); }
-ol::after { width: 2px; background: var(--ouro-claro); transform: scaleY(var(--e)); transform-origin: 0 0; }
-[data-m=passo] { opacity: calc((.16 + .84 * var(--e)) * (1 - var(--x))); transform: translateX(calc((1 - var(--e)) * 34px)); }
-/* resultados: as fotos chegam deslizando de lado, em leque */
-.caso { opacity: calc(min(1, var(--e) * 1.6) * (1 - var(--x))); transform: translateX(calc((1 - var(--e)) * 38vw)) rotate(calc((1 - var(--e)) * 5deg)); }
-/* comentários: ganham foco */
-.roda { opacity: calc(var(--e) * (1 - var(--x))); transform: scale(calc(.9 + .1 * var(--e))); }
+ol::after { width: 2px; background: var(--ouro-claro); transform: scaleY(var(--fio, 1)); transform-origin: 0 0; transition: transform 1.4s var(--suave); }
+.js [data-m=passo] { transform: translateX(38px); }
+/* resultados: chegam de lado, em leque */
+.js [data-m=caso] { --t: 1.2s; transform: translateX(110px) rotate(4deg); }
+.js .caso:nth-child(2) { --a: .12s; } .js .caso:nth-child(3) { --a: .24s; }
+/* comentários: chegam devagar */
+.js .vozes [data-m=titulo] { --tw: 1.6s; --dw: .13s; }
+.js [data-m=roda] { --t: 2s; --a: .25s; transform: translateY(22px); }
+.js .vozes [data-m=sobe] { --t: 1.8s; --a: .3s; } .js .vozes [data-m=sobe]:not(.on) { translate: 0 12px; }
 /* agendar: as duas metades do título se encontram */
 .agenda { overflow: hidden; }
-.lados > * { display: inline-block; opacity: calc(min(1, var(--e) * 1.4) * (1 - var(--x))); transform: translateX(calc((1 - var(--e)) * -24vw)); }
-.lados > em { transform: translateX(calc((1 - var(--e)) * 24vw)); }
-.botao { opacity: calc(var(--e) * (1 - var(--x))); translate: 0 calc((1 - var(--e)) * 34px); }
+.lados > * { display: inline-block; }
+.js .lados { transition: opacity .6s ease-out; }
+.js .lados > * { opacity: 0; transform: translateX(-11vw); transition: opacity 1.1s ease-out, transform 1.5s var(--suave); }
+.js .lados > em { transform: translateX(11vw); }
+.js .lados.on > * { opacity: 1; transform: none; }
+.js .botao { translate: 0 30px; }
+.js .botao:nth-child(2) { --a: .09s; } .js .botao:nth-child(3) { --a: .18s; } .js .botao:nth-child(4) { --a: .27s; }
 /* rodapé: a assinatura se escreve */
-.fim .marca { stroke-dasharray: 1.02; stroke-dashoffset: calc(1.02 * (1 - var(--e))); }
+.fim .marca { stroke-dasharray: 1.02; }
+.js .fim .marca { stroke-dashoffset: 1.02; transition: stroke-dashoffset 2s cubic-bezier(.5, .1, .3, 1); }
+.js .fim .marca.on { stroke-dashoffset: 0; }
+
+/* Fora da tela, ondas e reflexos param */
+.fundo:not(.viva) b, .curva:not(.viva), .botoes:not(.viva) .botao { animation-play-state: paused; }
+
+/* Capa e barra: onde o navegador permite, o próprio navegador liga o movimento à rolagem, sem passar pelo script */
+.texto { opacity: calc(1 - max(0, var(--s) - .3) * 2.2); }
+@supports (animation-timeline: scroll()) {
+  .barra i { animation: cresce linear both; animation-timeline: scroll(root); }
+  .texto { opacity: 1; animation: some linear both; animation-timeline: scroll(root); animation-range: 30vh 75vh; }
+  .n1, .n2 { animation: abre-1 linear both; animation-timeline: scroll(root); animation-range: 0 100vh; } .n2 { animation-name: abre-2; }
+  .foto { animation: assenta 2.4s 1.6s var(--suave) backwards, aprofunda linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100vh; }
+}
+@keyframes cresce { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes some { to { opacity: 0; } }
+@keyframes abre-1 { to { transform: translateX(var(--v1, -16vw)); } }
+@keyframes abre-2 { to { transform: translateX(var(--v2, 16vw)); } }
+@keyframes aprofunda { to { transform: translateY(7%) scale(1.08); } }
 
 @media (max-width: 374px) { .etiqueta { font-size: 9.5px; letter-spacing: .12em; } }
 @media (hover: hover) { .comando button:hover { background: rgba(74,47,34,.08); } a.botao:hover { background-color: rgba(247,240,230,.2); } a:hover > .seta { transform: translateX(4px); } }
-@media (min-width: 640px) and (max-width: 859px) { .cards { grid-template-columns: 1fr 1fr; gap: 46px 24px; } .retrato { width: 52%; } }
+@media (min-width: 640px) and (max-width: 859px) { .cards { grid-template-columns: 1fr 1fr; gap: 46px 24px; } .quadro { width: 52%; } }
 
 @media (min-width: 860px) {
   h2 { font-size: min(5.6vw, 78px); }
@@ -284,11 +347,14 @@ ol::after { width: 2px; background: var(--ouro-claro); transform: scaleY(var(--e
   .curva.cel { display: none; } .curva.pc { display: block; }
   .sobre { padding: 90px 0 120px; }
   .duas { grid-template-columns: 5fr 6fr; gap: 90px; align-items: center; }
-  .retrato { width: 100%; max-width: 430px; }
+  .quadro { width: 100%; max-width: 430px; }
   .dupla { display: grid; grid-template-columns: 5fr 6fr; gap: 90px; align-items: center; max-width: none; padding: 40px max(48px, calc(50% - 542px)) 130px; }
   .filme { position: relative; z-index: 1; padding: 0; background: none; } .video { max-width: 430px; margin: 0; }
   .claro { position: static; padding: 0; background: none; } .frase { max-width: none; margin: 0; font-size: min(7vw, 100px); }
   .fundo b { width: 58vw; } .fundo .o1 { left: -12vw; top: -16vw; } .fundo .o2 { left: 58vw; top: -6vw; } .fundo .o3 { left: 22vw; top: 4vw; } .fundo .o4 { left: 34vw; top: -14vw; width: 50vw; }
+  .sobre .fundo .o1 { left: -16vw; top: -12vw; } .sobre .fundo .o2 { left: 60vw; top: -8vw; opacity: .36; } .sobre .fundo .o3 { left: 14vw; top: 18vw; opacity: .24; }
+  h1 { --v1: -8vw; --v2: 5vw; }
+  .aro { inset: -20px -24px -18px -16px; }
   .faz, .como, .casos { padding: 120px 0; }
   .cards { grid-template-columns: repeat(3, 1fr); gap: 64px 32px; margin-top: 56px; }
   .outros { margin-top: 72px; font-size: 27px; }
